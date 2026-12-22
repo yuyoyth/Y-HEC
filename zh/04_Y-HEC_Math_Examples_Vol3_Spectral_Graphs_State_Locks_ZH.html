@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视界效率运算法则数学参考算例（第三卷）：组合谱图、商核分离与离散状态防漏篇</title>
+<link rel="canonical" href="https://yuyoyth.github.io/Y-HEC/zh/04_Y-HEC_Math_Examples_Vol3_Spectral_Graphs_State_Locks_ZH.html">
+<link rel="alternate" hreflang="en" href="https://yuyoyth.github.io/Y-HEC/en/04_Y-HEC_Math_Examples_Vol3_Spectral_Graphs_State_Locks_EN.html">
+<link rel="alternate" hreflang="zh" href="https://yuyoyth.github.io/Y-HEC/zh/04_Y-HEC_Math_Examples_Vol3_Spectral_Graphs_State_Locks_ZH.html">
+<meta name="description" content="知道一张图从零步起所有长度的闭步总数，能否数出其中的四团？第一章在同一个四乘四方格上构造车图与 Shrikhande 图。两张图的邻接矩阵都有三个特征值 6、2、−2，相应重数为 1、6、9，因而任意次幂的迹都相同。把中间顶点限制在根的开邻域内，车图留下两个互不相连的三角形，另一张图留下一个六边形。逐根计算邻域中的三角形，按每个四团出现的次数折回，得到四团总数 8 和 0。把两张图当作两个形式基向量，闭步迹观测的核中便出现一个会改变目标的方向。若所求量改为哪些顶点属于四团，则保留每个根的计数就能逐点回答。把这些计数加成一个总数会抹去顶点位置，恰好说明所需数据随问题而变。第二章从异色邻边对的重数">
+<meta property="og:type" content="article">
+<meta property="og:title" content="视界效率运算法则数学参考算例（第三卷）：组合谱图、商核分离与离散状态防漏篇">
+<meta property="og:url" content="https://yuyoyth.github.io/Y-HEC/zh/04_Y-HEC_Math_Examples_Vol3_Spectral_Graphs_State_Locks_ZH.html">
+<meta name="citation_title" content="视界效率运算法则数学参考算例（第三卷）：组合谱图、商核分离与离散状态防漏篇">
+<meta name="citation_author" content="Yao, Tinghao">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0005-1361-599X">
+<meta name="citation_publication_date" content="2026/12/22">
+<meta name="citation_online_date" content="2026/12/22">
+<meta name="citation_pdf_url" content="https://yuyoyth.github.io/Y-HEC/zh/04_Y-HEC_Math_Examples_Vol3_Spectral_Graphs_State_Locks_ZH.pdf">
+<meta name="citation_fulltext_html_url" content="https://yuyoyth.github.io/Y-HEC/zh/04_Y-HEC_Math_Examples_Vol3_Spectral_Graphs_State_Locks_ZH.html">
+<meta name="citation_language" content="zh">
+<meta name="citation_keywords" content="组合谱图">
+<meta name="citation_keywords" content="拉姆齐数">
+<meta name="citation_keywords" content="采样分离">
+<meta name="citation_keywords" content="加权平均">
+<meta name="DC.title" content="视界效率运算法则数学参考算例（第三卷）：组合谱图、商核分离与离散状态防漏篇">
+<meta name="DC.creator" content="Yao, Tinghao">
+<meta name="DC.date" content="2026-12-22">
+<meta name="DC.language" content="zh">
+<meta name="DC.format" content="application/pdf">
+<meta name="DC.rights" content="CC-BY-4.0">
+<meta name="DC.identifier" content="https://yuyoyth.github.io/Y-HEC/zh/04_Y-HEC_Math_Examples_Vol3_Spectral_Graphs_State_Locks_ZH.html">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "视界效率运算法则数学参考算例（第三卷）：组合谱图、商核分离与离散状态防漏篇",
+  "headline": "视界效率运算法则数学参考算例（第三卷）：组合谱图、商核分离与离散状态防漏篇",
+  "inLanguage": "zh",
+  "datePublished": "2026-12-22",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0005-1361-599X",
+      "name": "Tinghao Yao",
+      "alternateName": [
+        "姚廷昊",
+        "Yao, Tinghao",
+        "yth",
+        "yuyoyth"
+      ],
+      "identifier": "https://orcid.org/0009-0005-1361-599X",
+      "url": "https://orcid.org/0009-0005-1361-599X",
+      "sameAs": [
+        "https://orcid.org/0009-0005-1361-599X",
+        "https://github.com/yuyoyth",
+        "https://x.com/yaotinghao"
+      ]
+    }
+  ],
+  "url": "https://yuyoyth.github.io/Y-HEC/zh/04_Y-HEC_Math_Examples_Vol3_Spectral_Graphs_State_Locks_ZH.html",
+  "numberOfPages": 18,
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://yuyoyth.github.io/Y-HEC/zh/04_Y-HEC_Math_Examples_Vol3_Spectral_Graphs_State_Locks_ZH.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "abstract": "知道一张图从零步起所有长度的闭步总数，能否数出其中的四团？第一章在同一个四乘四方格上构造车图与 Shrikhande 图。两张图的邻接矩阵都有三个特征值 6、2、−2，相应重数为 1、6、9，因而任意次幂的迹都相同。把中间顶点限制在根的开邻域内，车图留下两个互不相连的三角形，另一张图留下一个六边形。逐根计算邻域中的三角形，按每个四团出现的次数折回，得到四团总数 8 和 0。把两张图当作两个形式基向量，闭步迹观测的核中便出现一个会改变目标的方向。若所求量改为哪些顶点属于四团，则保留每个根的计数就能逐点回答。把这些计数加成一个总数会抹去顶点位置，恰好说明所需数据随问题而变。第二章从异色邻边对的重数出发，把单色三角形的计数写成顶点度数的平方和问题。结合邻域限制、度数奇偶性与五点、八点和十七点的染色构造，依次求出三个小拉姆齐数。第三章用第二次观测消去第一次读数中的一个分量，追踪有理逆在整数上可用的整除条件。对给定的五行观测，每删一行都能找到保持其余四个读数却改变总量的扰动。两个复频率的采样间隔若等于差频的一个周期，读数只够确定振幅之和。间隔靠近这一位置时，矩阵仍可满秩，误差放大倍数却可以不断增大。第四章沿两条路径比较剩余预算。只保留最先到达的记录得到 9，保留影响下一步选择的预算后得到最优值 10。最后讨论如何合并分块加权平均。先用共同的最大值换算各块权重和加权和，再分别相加并相除。算例给出省略换算时的误差 −72/133，并推导误差的符号、大小和消失条件。",
+  "keywords": [
+    "组合谱图",
+    "拉姆齐数",
+    "采样分离",
+    "加权平均"
+  ],
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Yao's Horizon-Efficiency Calculus (Y-HEC)",
+    "url": "https://yuyoyth.github.io/Y-HEC/"
+  },
+  "isAccessibleForFree": true
+}</script>
+<style>*{box-sizing:border-box}
+:root{--ink:#152e35;--sea:#0a5859;--rust:#924326;--rule:#cecfbf;--note:#475e5c}
+body{background:#faf9f4;color:var(--ink);margin:0;font:18px/1.65 Georgia,"Times New Roman","Noto Serif CJK SC",serif;border-top:5px solid var(--sea)}
+main,footer,.bar{max-width:1090px;padding:0 5%;margin:auto;box-sizing:content-box}
+a{color:var(--sea);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,a:focus-visible{color:var(--rust);text-decoration:underline}
+.bar,footer,.buttons,.info,.links{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.35rem}
+.bar,footer,.buttons,.info,.links,.label,.number,dt{font:500 .9rem/1.6 system-ui,sans-serif}
+.bar,footer{justify-content:space-between;padding-block:1.2rem;color:var(--note)}
+.bar a,.links a,.buttons a{text-decoration:none}
+.brand{font:bold 1.35rem Georgia,serif;letter-spacing:.08em}
+header{padding:3.1rem 0 2.25rem;border-block:1px solid var(--rule)}
+.label,.number,dt{color:var(--rust);letter-spacing:.1em;font-weight:650;text-transform:uppercase;font-size:.79rem}
+h1,h2,h3,p,dl,blockquote{margin:0}
+h1,h2,h3{font-weight:normal;line-height:1.18;text-wrap:balance}
+h1{font-size:clamp(2.45rem,5.45vw,4.9rem);letter-spacing:-.04em;margin:.85rem 0}
+h1 small{font-size:.5em;display:block;margin-top:.75rem;letter-spacing:.03em}
+h2{font-size:clamp(1.6rem,3vw,2.25rem);margin-bottom:1rem}
+h3{font-size:1.32rem;line-height:1.38}
+.info{margin-top:1.2rem;color:var(--note)}
+.buttons{margin-top:1.6rem;gap:.65rem}
+.buttons a{padding:.62rem 1rem;border:1px solid var(--sea);border-radius:3px}
+.buttons a:first-child,.buttons a:hover{background:var(--sea);color:white}
+section{padding:2.2rem 0;border-bottom:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}
+.grid p{margin-bottom:1rem}
+.entry{display:grid;grid-template-columns:7rem 1fr;gap:1.1rem;border-top:1px solid var(--rule);padding:1.4rem 0}
+.entry:last-child{padding-bottom:0}
+.links{margin-top:.6rem;font-size:.87rem;color:var(--note)}
+.links a{font-weight:600;text-decoration:underline}
+.rules{margin-top:1.5rem}
+dt{float:left;clear:left}
+dd{margin:0 0 .8rem 2.25rem}
+.paper{max-width:820px}
+.paper h1{font-size:clamp(1.95rem,4vw,3.3rem);letter-spacing:-.023em}
+:lang(zh) h1,h1:lang(zh){letter-spacing:0;line-height:1.4}
+:lang(zh) p,:lang(zh) dd{line-height:1.95}
+.abstract-text{line-height:1.8}
+blockquote{border-left:3px solid var(--rust);padding-left:1.4rem}
+li+li{margin-top:.6rem}
+ul{padding-left:1.3em}
+li::marker{color:var(--rust)}
+@media(max-width:720px){body{font-size:17px}.grid,.entry{grid-template-columns:1fr;gap:1.2rem}.entry{gap:.45rem}header{padding:1.8rem 0}.info,.bar,.links,footer{gap:.5rem 1rem}section{padding:1.55rem 0}h1,.paper h1{overflow-wrap:anywhere}.buttons a{padding:.55rem .7rem}}
+@media print{body{color:black;background:white}.bar,.buttons,footer{display:none}section,header{padding:1em 0}h2,h3{break-after:avoid}.entry{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav class="bar"><a class="brand" href="../">Y-HEC</a><a href="../">← 全部卷目</a><span>v3.0.0 · 2026-12-22</span></nav>
+<main class="paper"><header><div class="label">算例 03 · 中文本</div>
+<h1>视界效率运算法则数学参考算例（第三卷）：组合谱图、商核分离与离散状态防漏篇</h1><div class="info"><strong>Tinghao Yao (姚廷昊)</strong><a rel="me" href="https://orcid.org/0009-0005-1361-599X">ORCID 0009-0005-1361-599X</a></div><div class="buttons"><a href="04_Y-HEC_Math_Examples_Vol3_Spectral_Graphs_State_Locks_ZH.pdf" download>下载矢量 PDF · 18 页</a><a href="../en/04_Y-HEC_Math_Examples_Vol3_Spectral_Graphs_State_Locks_EN.html">English edition</a><a href="https://github.com/yuyoyth/Y-HEC/blob/v3.0.0/02_%E6%95%B0%E5%AD%A6%E5%8F%82%E8%80%83%E7%AE%97%E4%BE%8B%E4%B8%93%E8%BD%A8_Y-HEC%E4%B8%89%E5%8D%B7%E6%9C%AC/03_%E8%A7%86%E7%95%8C%E6%95%88%E7%8E%87%E8%BF%90%E7%AE%97%E6%B3%95%E5%88%99%E6%95%B0%E5%AD%A6%E5%8F%82%E8%80%83%E7%AE%97%E4%BE%8B%E7%AC%AC%E4%B8%89%E5%8D%B7_%E7%BB%84%E5%90%88%E8%B0%B1%E5%9B%BE_%E5%95%86%E6%A0%B8%E5%88%86%E7%A6%BB%E4%B8%8E%E7%A6%BB%E6%95%A3%E7%8A%B6%E6%80%81%E9%98%B2%E6%BC%8F%E7%AF%87.md">Markdown 原文</a></div></header>
+<section id="abstract"><h2>摘要</h2><p class="abstract-text">知道一张图从零步起所有长度的闭步总数，能否数出其中的四团？第一章在同一个四乘四方格上构造车图与 Shrikhande 图。两张图的邻接矩阵都有三个特征值 6、2、−2，相应重数为 1、6、9，因而任意次幂的迹都相同。把中间顶点限制在根的开邻域内，车图留下两个互不相连的三角形，另一张图留下一个六边形。逐根计算邻域中的三角形，按每个四团出现的次数折回，得到四团总数 8 和 0。把两张图当作两个形式基向量，闭步迹观测的核中便出现一个会改变目标的方向。若所求量改为哪些顶点属于四团，则保留每个根的计数就能逐点回答。把这些计数加成一个总数会抹去顶点位置，恰好说明所需数据随问题而变。第二章从异色邻边对的重数出发，把单色三角形的计数写成顶点度数的平方和问题。结合邻域限制、度数奇偶性与五点、八点和十七点的染色构造，依次求出三个小拉姆齐数。第三章用第二次观测消去第一次读数中的一个分量，追踪有理逆在整数上可用的整除条件。对给定的五行观测，每删一行都能找到保持其余四个读数却改变总量的扰动。两个复频率的采样间隔若等于差频的一个周期，读数只够确定振幅之和。间隔靠近这一位置时，矩阵仍可满秩，误差放大倍数却可以不断增大。第四章沿两条路径比较剩余预算。只保留最先到达的记录得到 9，保留影响下一步选择的预算后得到最优值 10。最后讨论如何合并分块加权平均。先用共同的最大值换算各块权重和加权和，再分别相加并相除。算例给出省略换算时的误差 −72/133，并推导误差的符号、大小和消失条件。</p><div class="info">组合谱图 · 拉姆齐数 · 采样分离 · 加权平均</div></section>
+<section id="highlights"><h2>主要结果</h2><ul><li>逐根累加邻域内有向边两端的公共邻点数，再除以 24 得四团数。</li><li>三个染色阈值为 R(3,3) = 6、R(3,4) = 9 和 R(4,4) = 18。</li><li>在指定的五行观测中删去任一行，总量的秩缺陷都变为一。</li></ul></section>
+<section id="excerpt"><h2>开篇节选</h2><blockquote cite="https://github.com/yuyoyth/Y-HEC/blob/v3.0.0/02_%E6%95%B0%E5%AD%A6%E5%8F%82%E8%80%83%E7%AE%97%E4%BE%8B%E4%B8%93%E8%BD%A8_Y-HEC%E4%B8%89%E5%8D%B7%E6%9C%AC/03_%E8%A7%86%E7%95%8C%E6%95%88%E7%8E%87%E8%BF%90%E7%AE%97%E6%B3%95%E5%88%99%E6%95%B0%E5%AD%A6%E5%8F%82%E8%80%83%E7%AE%97%E4%BE%8B%E7%AC%AC%E4%B8%89%E5%8D%B7_%E7%BB%84%E5%90%88%E8%B0%B1%E5%9B%BE_%E5%95%86%E6%A0%B8%E5%88%86%E7%A6%BB%E4%B8%8E%E7%A6%BB%E6%95%A3%E7%8A%B6%E6%80%81%E9%98%B2%E6%BC%8F%E7%AF%87.md">把一个无向图交给两个人。第一人每次指定一个步数，询问有多少条从某点出发、最后回到原点的走法。第二人询问有多少种选取四个两两相邻顶点的方法。即使第一人拿到了从零步到任意步的全部准确答案，他仍有可能无法回答第二人的问题。</blockquote><div class="links"><a href="04_Y-HEC_Math_Examples_Vol3_Spectral_Graphs_State_Locks_ZH.pdf">阅读全文 · PDF</a></div></section></main>
+<footer><span>Tinghao Yao · 姚廷昊</span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><a href="https://github.com/yuyoyth/Y-HEC/tree/v3.0.0">GitHub · v3.0.0</a><a href="../sitemap.xml">Sitemap</a></footer>
+</body></html>
