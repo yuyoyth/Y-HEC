@@ -2,7 +2,7 @@
 
 **v3.0.0** · 2026-12-22 · Five volumes in bilingual Markdown and full-text vector PDFs · 252 pages (135 EN + 117 ZH)
 
-[Scholarly web portal](https://yuyoyth.github.io/Y-HEC/) · [README.md](README.md) · [README_ZH.md](README_ZH.md)
+[Scholarly web portal](https://yuyoyth.github.io/Y-HEC/) · [DOI 10.5281/zenodo.25534406](https://doi.org/10.5281/zenodo.25534406) · [README.md](README.md) · [README_ZH.md](README_ZH.md)
 
 **Tinghao Yao (姚廷昊)** · [ORCID 0009-0005-1361-599X](https://orcid.org/0009-0005-1361-599X)
 
@@ -47,6 +47,6 @@ Start with the joint introduction in Core 00, then read Theorem 0.4 on recoverin
 
 ## Citation and license
 
-Yao, Tinghao (2026). *Yao's Horizon-Efficiency Calculus (Y-HEC)*. v3.0.0.
+Yao, Tinghao (2026). *Yao's Horizon-Efficiency Calculus (Y-HEC)*. v3.0.0. Zenodo. [10.5281/zenodo.25534406](https://doi.org/10.5281/zenodo.25534406)
 
-[CITATION.cff](CITATION.cff) · [CC BY 4.0](LICENSE) · [v3.0.0](https://github.com/yuyoyth/Y-HEC/tree/v3.0.0)
+[DOI 10.5281/zenodo.25534406](https://doi.org/10.5281/zenodo.25534406) · [Concept DOI 10.5281/zenodo.25534405](https://doi.org/10.5281/zenodo.25534405) · [CITATION.cff](CITATION.cff) · [CC BY 4.0](LICENSE) · [v3.0.0](https://github.com/yuyoyth/Y-HEC/tree/v3.0.0)

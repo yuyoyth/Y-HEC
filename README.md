@@ -3,7 +3,7 @@
 
 **v3.0.0** · 2026-12-22 · Five volumes in bilingual Markdown and full-text vector PDFs · 252 pages (135 EN + 117 ZH)
 
-[Scholarly Web Portal](https://yuyoyth.github.io/Y-HEC/) · [README_EN.md](README_EN.md) · [README_ZH.md](README_ZH.md) · [中文导览 ↓](#yhec-zh)
+[Scholarly Web Portal](https://yuyoyth.github.io/Y-HEC/) · [DOI 10.5281/zenodo.25534406](https://doi.org/10.5281/zenodo.25534406) · [README_EN.md](README_EN.md) · [README_ZH.md](README_ZH.md) · [中文导览 ↓](#yhec-zh)
 
 **Tinghao Yao** · [ORCID 0009-0005-1361-599X](https://orcid.org/0009-0005-1361-599X)
 
@@ -55,7 +55,7 @@ Start with the joint introduction in Core 00, then read Theorem 0.4 on recoverin
 
 **v3.0.0** · 2026-12-22 · 五卷中英双语 Markdown 与全文矢量 PDF · 共 252 页（英文 135 页，中文 117 页）
 
-[学术门户](https://yuyoyth.github.io/Y-HEC/) · [README_ZH.md](README_ZH.md) · [README_EN.md](README_EN.md) · [English Guide ↑](#stage1-entry)
+[学术门户](https://yuyoyth.github.io/Y-HEC/) · [DOI 10.5281/zenodo.25534406](https://doi.org/10.5281/zenodo.25534406) · [README_ZH.md](README_ZH.md) · [README_EN.md](README_EN.md) · [English Guide ↑](#stage1-entry)
 
 **姚廷昊** · [ORCID 0009-0005-1361-599X](https://orcid.org/0009-0005-1361-599X)
 
@@ -102,8 +102,8 @@ GPT、Gemini、Deepseek、GLM、KIMI
 
 ## Citation and license / 引用与许可
 
-Yao, Tinghao (2026). *Yao's Horizon-Efficiency Calculus (Y-HEC)*. v3.0.0.
+Yao, Tinghao (2026). *Yao's Horizon-Efficiency Calculus (Y-HEC)*. v3.0.0. Zenodo. [10.5281/zenodo.25534406](https://doi.org/10.5281/zenodo.25534406)
 
-姚廷昊（2026）。《视界效率运算法则（Y-HEC）》。v3.0.0。
+姚廷昊（2026）。《视界效率运算法则（Y-HEC）》。v3.0.0。Zenodo。[10.5281/zenodo.25534406](https://doi.org/10.5281/zenodo.25534406)
 
-[CITATION.cff](CITATION.cff) · [CC BY 4.0](LICENSE) · [v3.0.0](https://github.com/yuyoyth/Y-HEC/tree/v3.0.0)
+[DOI 10.5281/zenodo.25534406](https://doi.org/10.5281/zenodo.25534406) · [Concept DOI 10.5281/zenodo.25534405](https://doi.org/10.5281/zenodo.25534405) · [CITATION.cff](CITATION.cff) · [CC BY 4.0](LICENSE) · [v3.0.0](https://github.com/yuyoyth/Y-HEC/tree/v3.0.0)

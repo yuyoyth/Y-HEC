@@ -2,7 +2,7 @@
 
 **v3.0.0** · 2026-12-22 · 五卷中英双语 Markdown 与全文矢量 PDF · 共 252 页（英文 135 页，中文 117 页）
 
-[学术门户](https://yuyoyth.github.io/Y-HEC/) · [README.md](README.md) · [README_EN.md](README_EN.md)
+[学术门户](https://yuyoyth.github.io/Y-HEC/) · [DOI 10.5281/zenodo.25534406](https://doi.org/10.5281/zenodo.25534406) · [README.md](README.md) · [README_EN.md](README_EN.md)
 
 **Tinghao Yao (姚廷昊)** · [ORCID 0009-0005-1361-599X](https://orcid.org/0009-0005-1361-599X)
 
@@ -47,6 +47,6 @@ GPT, Gemini, Deepseek, GLM, KIMI
 
 ## 引用与许可
 
-姚廷昊（2026）。《视界效率运算法则（Y-HEC）》。v3.0.0。
+姚廷昊（2026）。《视界效率运算法则（Y-HEC）》。v3.0.0。Zenodo。[10.5281/zenodo.25534406](https://doi.org/10.5281/zenodo.25534406)
 
-[CITATION.cff](CITATION.cff) · [CC BY 4.0](LICENSE) · [v3.0.0](https://github.com/yuyoyth/Y-HEC/tree/v3.0.0)
+[DOI 10.5281/zenodo.25534406](https://doi.org/10.5281/zenodo.25534406) · [Concept DOI 10.5281/zenodo.25534405](https://doi.org/10.5281/zenodo.25534405) · [CITATION.cff](CITATION.cff) · [CC BY 4.0](LICENSE) · [v3.0.0](https://github.com/yuyoyth/Y-HEC/tree/v3.0.0)

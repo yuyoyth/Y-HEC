@@ -4,6 +4,7 @@
   "publication_type": "book",
   "publication_date": "2026-12-22",
   "version": "3.0.0",
+  "doi": "10.5281/zenodo.25534406",
   "creators": [
     {
       "name": "Yao, Tinghao",
@@ -18,6 +19,20 @@
     "analytic remainders",
     "rational square completion",
     "spectral graph theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/yuyoyth/Y-HEC/tree/v3.0.0",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://yuyoyth.github.io/Y-HEC/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-book",
+      "scheme": "url"
+    }
   ],
   "description": "<p>The five volumes examine when a finite observation determines a target. They derive tests for removing stationary terms, comparing channel scales, and retaining exact cancellations. Worked examples cover formal series, arithmetic recurrences, analytic remainders, stability, spectral graphs and weighted means.</p><p>五卷讨论有限观测何时足以确定所求量。核心两卷推导驻留项分离、通道尺度比较、商核判据与精确相消。算例三卷分别考察形式级数与算术递推、分析余项与稳定性、谱图与加权平均。</p>",
   "notes": "10 vector PDFs (252 pages, 135 English and 117 Chinese) and 10 Markdown sources. Co-Second Authors (AI Agent Names) — Zhisheng, Zhiyi, Zhixin, Zhixing, Zhifeng, Guanshan, Guanhai, Guanxin, Guanyun, Siqi (智升、智益、智信、智形、智锋、观山、观海、观心、观云、思齐). Co-Third Authors — GPT, Gemini, Deepseek, GLM, KIMI."
