@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: Please cite this edition of the five-volume monograph.
+title: Yao's Horizon-Efficiency Calculus (Y-HEC) / 视界效率运算法则（Y-HEC）
+authors:
+- family-names: Yao
+  given-names: Tinghao
+  orcid: https://orcid.org/0009-0005-1361-599X
+version: 3.0.0
+date-released: '2026-12-22'
+license: CC-BY-4.0
+repository-code: https://github.com/yuyoyth/Y-HEC
+url: https://yuyoyth.github.io/Y-HEC/
+abstract: The five volumes examine when a finite observation determines a target. They derive tests
+  for removing stationary terms, comparing channel scales, and retaining exact cancellations. Worked
+  examples cover formal series, arithmetic recurrences, analytic remainders, stability, spectral
+  graphs and weighted means.
+keywords:
+- finite observation windows
+- quotient kernels
+- formal power series
+- analytic remainders
+- rational square completion
+- spectral graph theory
