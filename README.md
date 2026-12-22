@@ -1,63 +1,104 @@
 <a id="stage1-entry"></a>
-# Yao's Horizon-Efficiency Calculus (Y-HEC) / 视界效率运算法则（Y-HEC）
+# Yao's Horizon-Efficiency Calculus (Y-HEC)
 
 **v3.0.0** · 2026-12-22 · Five volumes in bilingual Markdown and full-text vector PDFs · 252 pages (135 EN + 117 ZH)
 
-五卷中英双语 Markdown 与全文矢量 PDF · 共 252 页（英文 135 页，中文 117 页）
+[Scholarly Web Portal](https://yuyoyth.github.io/Y-HEC/) · [README_EN.md](README_EN.md) · [README_ZH.md](README_ZH.md) · [中文导览 ↓](#yhec-zh)
 
-[Scholarly web portal / 学术门户](https://yuyoyth.github.io/Y-HEC/) · [README_EN.md](README_EN.md) · [README_ZH.md](README_ZH.md)
+**Tinghao Yao** · [ORCID 0009-0005-1361-599X](https://orcid.org/0009-0005-1361-599X)
 
-**Tinghao Yao (姚廷昊)** · [ORCID 0009-0005-1361-599X](https://orcid.org/0009-0005-1361-599X)
+**Co-Second Authors (AI Agent Names)**  
+Zhisheng, Zhiyi, Zhixin, Zhixing, Zhifeng, Guanshan, Guanhai, Guanxin, Guanyun, Siqi
 
-**Co-Second Authors (AI Agent Names)** / **并列第二作者（智能体名称）**  
-Zhisheng, Zhiyi, Zhixin, Zhixing, Zhifeng, Guanshan, Guanhai, Guanxin, Guanyun, Siqi  
-智升、智益、智信、智形、智锋、观山、观海、观心、观云、思齐
-
-**Co-Third Authors** / **并列第三作者**  
+**Co-Third Authors**  
 GPT, Gemini, Deepseek, GLM, KIMI
 
-## Joint introduction / 共同引言
+## Joint Introduction
 
 How many steps determine an answer? Two pairs can have the same sum and different products. One extra observation can distinguish them. The joint introduction asks which observations to keep as a calculation grows.
 
-一个问题要算到哪一步？两个数对可以有相同的和，却有不同的积。共同引言从这样的例子出发，追问每一步应当保留哪些信息，才能在最后读出所求的量。
-
-[From Finite Operations to Infinity](03_Core_Methodology_Track_Y-HEC_2_Volumes_EN/00_Y-HEC_Preface_Zero_Order_Self_Loop_Modes_and_Static_Horizon_Blindness.md#het-vol00-joint-intro) · [从有限运算到无穷](01_核心方法论主轨_Y-HEC二卷本/00_视界效率运算法则总序_零阶自环零模的本体论源头_静态视界不可分盲区与跨学科推导障碍解析导引.md#het-vol00-joint-intro)
+[From Finite Operations to Infinity](03_Core_Methodology_Track_Y-HEC_2_Volumes_EN/00_Y-HEC_Preface_Zero_Order_Self_Loop_Modes_and_Static_Horizon_Blindness.md#het-vol00-joint-intro)
 
 Start with the joint introduction in Core 00, then read Theorem 0.4 on recovering a baseline and an increment. Continue with Definition 1.1 and Proposition 1.1 in Core 01. Choose Examples 01 for coefficient windows, 02 for limits and stability, or 03 for graph counts and state summaries.
 
-先读总序中的共同引言和定理 0.4，跟着两次读数还原基线与增量。再读核心第一卷的定义 1.1 和命题 1.1。关心系数窗口可选算例第一卷，关心极限与稳定性可选第二卷，关心图计数与状态合并可选第三卷。
+## Rules I–IV
 
-## Rules I–IV / 四条法则
+**I** Isolate the stationary component. Remove it if all later operations leave the target invariant under changes to that component.
 
-**I** Isolate the stationary component. Remove it if all later operations leave the target invariant under changes to that component.  
-分离零阶驻留分量。若改变它不影响后续运算的目标值，就可在迭代前将它剥离。
+**II** Compare channel scales by their ratio. Under dyadic refinement the diffusion and gradient scales give $4^m/2^m=2^m$.
 
-**II** Compare channel scales by their ratio. Under dyadic refinement the diffusion and gradient scales give $4^m/2^m=2^m$.  
-用视界效率比比较通道尺度。网格逐次减半时，扩散与梯度的尺度之比为 $4^m/2^m=2^m$。
+**III** Test whether equal observations give equal answers, $\mathcal{E}(q)\subseteq\mathcal{E}(B)$. For linear data this means rank defect $\nu(H,B)=0$. A positive-order term becomes nilpotent in a fixed degree window.
 
-**III** Test whether equal observations give equal answers, $\mathcal{E}(q)\subseteq\mathcal{E}(B)$. For linear data this means rank defect $\nu(H,B)=0$. A positive-order term becomes nilpotent in a fixed degree window.  
-检验同一观测是否给出同一答案，即 $\mathcal{E}(q)\subseteq\mathcal{E}(B)$。在线性情形，这等价于秩缺陷 $\nu(H,B)=0$。正阶项在固定次数窗口内幂零。
-
-**IV** Cancel terms exactly and complete rational squares via $LDL^{\mathsf{T}}$ before estimating. Carry boundary remainders through the limit.  
-先精确相消并用有理 $LDL^{\mathsf{T}}$ 分解配方，再作估计。取极限时保留边界余项。
+**IV** Cancel terms exactly and complete rational squares via $LDL^{\mathsf{T}}$ before estimating. Carry boundary remainders through the limit.
 
 <a id="stage1-stem-track"></a>
-## Core Methodology / 核心方法论
+## Core Methodology
 
-| Vol. / 卷 | Subject | 主题 | English | 中文 |
-| --- | --- | --- | --- | --- |
-| 00 | General preface and single observations | 总序、零阶自环与单次观测 | [Markdown](03_Core_Methodology_Track_Y-HEC_2_Volumes_EN/00_Y-HEC_Preface_Zero_Order_Self_Loop_Modes_and_Static_Horizon_Blindness.md) · [PDF](06_English_Edition_Academic_PDFs_Y-HEC_5_Volumes/STEM_00_00_Y-HEC_Preface_Zero_Order_Self_Loop_Modes_and_Static_Horizon_Blindness.pdf) (37 pp.) | [Markdown](01_核心方法论主轨_Y-HEC二卷本/00_视界效率运算法则总序_零阶自环零模的本体论源头_静态视界不可分盲区与跨学科推导障碍解析导引.md) · [PDF](05_中文全卷论文版PDF_Y-HEC五卷/STEM_00_00_视界效率运算法则总序_零阶自环零模的本体论源头_静态视界不可分盲区与跨学科推导障碍解析导引.pdf) (33 页) |
-| 01 | The four rules and intermediate states | 四条法则与中间态推导 | [Markdown](03_Core_Methodology_Track_Y-HEC_2_Volumes_EN/01_Y-HEC_Vol1_Intermediate_State_Derivations_and_Nonlinear_PDEs.md) · [PDF](06_English_Edition_Academic_PDFs_Y-HEC_5_Volumes/STEM_01_01_Y-HEC_Vol1_Intermediate_State_Derivations_and_Nonlinear_PDEs.pdf) (31 pp.) | [Markdown](01_核心方法论主轨_Y-HEC二卷本/01_视界效率运算法则_从低阶离散原型到非线性PDE的中间态精确推导与高阶语义漂移判据.md) · [PDF](05_中文全卷论文版PDF_Y-HEC五卷/STEM_01_01_视界效率运算法则_从低阶离散原型到非线性PDE的中间态精确推导与高阶语义漂移判据.pdf) (27 页) |
+| Vol. | Subject | English Edition |
+| --- | --- | --- |
+| 00 | General preface and single observations | [Markdown](03_Core_Methodology_Track_Y-HEC_2_Volumes_EN/00_Y-HEC_Preface_Zero_Order_Self_Loop_Modes_and_Static_Horizon_Blindness.md) · [PDF](06_English_Edition_Academic_PDFs_Y-HEC_5_Volumes/STEM_00_00_Y-HEC_Preface_Zero_Order_Self_Loop_Modes_and_Static_Horizon_Blindness.pdf) (37 pp.) |
+| 01 | The four rules and intermediate states | [Markdown](03_Core_Methodology_Track_Y-HEC_2_Volumes_EN/01_Y-HEC_Vol1_Intermediate_State_Derivations_and_Nonlinear_PDEs.md) · [PDF](06_English_Edition_Academic_PDFs_Y-HEC_5_Volumes/STEM_01_01_Y-HEC_Vol1_Intermediate_State_Derivations_and_Nonlinear_PDEs.pdf) (31 pp.) |
 
 <a id="stage1-math-track"></a>
-## Worked Mathematical Examples / 数学参考算例
+## Worked Mathematical Examples
 
-| Vol. / 卷 | Subject | 主题 | English | 中文 |
-| --- | --- | --- | --- | --- |
-| 01 | Algebra, formal series and discrete number theory | 代数、形式级数与离散数论 | [Markdown](04_Worked_Mathematical_Examples_Track_Y-HEC_3_Volumes_EN/01_Y-HEC_Math_Examples_Vol1_Algebra_Formal_Series_and_Discrete_Number_Theory.md) · [PDF](06_English_Edition_Academic_PDFs_Y-HEC_5_Volumes/MATH_01_01_Y-HEC_Math_Examples_Vol1_Algebra_Formal_Series_and_Discrete_Number_Theory.pdf) (23 pp.) | [Markdown](02_数学参考算例专轨_Y-HEC三卷本/01_视界效率运算法则数学参考算例第一卷_代数_形式级数与离散数论篇.md) · [PDF](05_中文全卷论文版PDF_Y-HEC五卷/MATH_01_01_视界效率运算法则数学参考算例第一卷_代数_形式级数与离散数论篇.pdf) (20 页) |
-| 02 | Analytic remainders, two-beat folding and rational squares | 分析余项、快慢两拍折叠与正定配方法 | [Markdown](04_Worked_Mathematical_Examples_Track_Y-HEC_3_Volumes_EN/02_Y-HEC_Math_Examples_Vol2_Analytic_Remainders_Two_Beat_Folding_and_Rational_Square_Completion.md) · [PDF](06_English_Edition_Academic_PDFs_Y-HEC_5_Volumes/MATH_02_02_Y-HEC_Math_Examples_Vol2_Analytic_Remainders_Two_Beat_Folding_and_Rational_Square_Completion.pdf) (23 pp.) | [Markdown](02_数学参考算例专轨_Y-HEC三卷本/02_视界效率运算法则数学参考算例第二卷_分析余项_快慢两拍折叠与正定配方法篇.md) · [PDF](05_中文全卷论文版PDF_Y-HEC五卷/MATH_02_02_视界效率运算法则数学参考算例第二卷_分析余项_快慢两拍折叠与正定配方法篇.pdf) (19 页) |
-| 03 | Spectral graphs, quotient kernels and discrete states | 组合谱图、商核分离与离散状态防漏 | [Markdown](04_Worked_Mathematical_Examples_Track_Y-HEC_3_Volumes_EN/03_Y-HEC_Math_Examples_Vol3_Spectral_Graph_Quotients_Ramsey_Completion_and_State_Kernel_Locks.md) · [PDF](06_English_Edition_Academic_PDFs_Y-HEC_5_Volumes/MATH_03_03_Y-HEC_Math_Examples_Vol3_Spectral_Graph_Quotients_Ramsey_Completion_and_State_Kernel_Locks.pdf) (21 pp.) | [Markdown](02_数学参考算例专轨_Y-HEC三卷本/03_视界效率运算法则数学参考算例第三卷_组合谱图_商核分离与离散状态防漏篇.md) · [PDF](05_中文全卷论文版PDF_Y-HEC五卷/MATH_03_03_视界效率运算法则数学参考算例第三卷_组合谱图_商核分离与离散状态防漏篇.pdf) (18 页) |
+| Vol. | Subject | English Edition |
+| --- | --- | --- |
+| 01 | Algebra, formal series and discrete number theory | [Markdown](04_Worked_Mathematical_Examples_Track_Y-HEC_3_Volumes_EN/01_Y-HEC_Math_Examples_Vol1_Algebra_Formal_Series_and_Discrete_Number_Theory.md) · [PDF](06_English_Edition_Academic_PDFs_Y-HEC_5_Volumes/MATH_01_01_Y-HEC_Math_Examples_Vol1_Algebra_Formal_Series_and_Discrete_Number_Theory.pdf) (23 pp.) |
+| 02 | Analytic remainders, two-beat folding and rational squares | [Markdown](04_Worked_Mathematical_Examples_Track_Y-HEC_3_Volumes_EN/02_Y-HEC_Math_Examples_Vol2_Analytic_Remainders_Two_Beat_Folding_and_Rational_Square_Completion.md) · [PDF](06_English_Edition_Academic_PDFs_Y-HEC_5_Volumes/MATH_02_02_Y-HEC_Math_Examples_Vol2_Analytic_Remainders_Two_Beat_Folding_and_Rational_Square_Completion.pdf) (23 pp.) |
+| 03 | Spectral graphs, quotient kernels and discrete states | [Markdown](04_Worked_Mathematical_Examples_Track_Y-HEC_3_Volumes_EN/03_Y-HEC_Math_Examples_Vol3_Spectral_Graph_Quotients_Ramsey_Completion_and_State_Kernel_Locks.md) · [PDF](06_English_Edition_Academic_PDFs_Y-HEC_5_Volumes/MATH_03_03_Y-HEC_Math_Examples_Vol3_Spectral_Graph_Quotients_Ramsey_Completion_and_State_Kernel_Locks.pdf) (21 pp.) |
+
+---
+
+<a id="yhec-zh"></a>
+# 视界效率运算法则（Y-HEC）
+
+**v3.0.0** · 2026-12-22 · 五卷中英双语 Markdown 与全文矢量 PDF · 共 252 页（英文 135 页，中文 117 页）
+
+[学术门户](https://yuyoyth.github.io/Y-HEC/) · [README_ZH.md](README_ZH.md) · [README_EN.md](README_EN.md) · [English Guide ↑](#stage1-entry)
+
+**姚廷昊** · [ORCID 0009-0005-1361-599X](https://orcid.org/0009-0005-1361-599X)
+
+**并列第二作者（智能体名称）**  
+智升、智益、智信、智形、智锋、观山、观海、观心、观云、思齐
+
+**并列第三作者**  
+GPT、Gemini、Deepseek、GLM、KIMI
+
+## 共同引言
+
+一个问题要算到哪一步？两个数对可以有相同的和，却有不同的积。共同引言从这样的例子出发，追问每一步应当保留哪些信息，才能在最后读出所求的量。
+
+[从有限运算到无穷](01_核心方法论主轨_Y-HEC二卷本/00_视界效率运算法则总序_零阶自环零模的本体论源头_静态视界不可分盲区与跨学科推导障碍解析导引.md#het-vol00-joint-intro)
+
+先读总序中的共同引言和定理 0.4，跟着两次读数还原基线与增量。再读核心第一卷的定义 1.1 和命题 1.1。关心系数窗口可选算例第一卷，关心极限与稳定性可选第二卷，关心图计数与状态合并可选第三卷。
+
+## 四条法则
+
+**I** 分离零阶驻留分量。若改变它不影响后续运算的目标值，就可在迭代前将它剥离。
+
+**II** 用视界效率比比较通道尺度。网格逐次减半时，扩散与梯度的尺度之比为 $4^m/2^m=2^m$。
+
+**III** 检验同一观测是否给出同一答案，即 $\mathcal{E}(q)\subseteq\mathcal{E}(B)$。在线性情形，这等价于秩缺陷 $\nu(H,B)=0$。正阶项在固定次数窗口内幂零。
+
+**IV** 先精确相消并用有理 $LDL^{\mathsf{T}}$ 分解配方，再作估计。取极限时保留边界余项。
+
+## 核心方法论
+
+| 卷 | 主题 | 中文版 |
+| --- | --- | --- |
+| 00 | 总序、零阶自环与单次观测 | [Markdown](01_核心方法论主轨_Y-HEC二卷本/00_视界效率运算法则总序_零阶自环零模的本体论源头_静态视界不可分盲区与跨学科推导障碍解析导引.md) · [PDF](05_中文全卷论文版PDF_Y-HEC五卷/STEM_00_00_视界效率运算法则总序_零阶自环零模的本体论源头_静态视界不可分盲区与跨学科推导障碍解析导引.pdf)（33 页） |
+| 01 | 四条法则与中间态推导 | [Markdown](01_核心方法论主轨_Y-HEC二卷本/01_视界效率运算法则_从低阶离散原型到非线性PDE的中间态精确推导与高阶语义漂移判据.md) · [PDF](05_中文全卷论文版PDF_Y-HEC五卷/STEM_01_01_视界效率运算法则_从低阶离散原型到非线性PDE的中间态精确推导与高阶语义漂移判据.pdf)（27 页） |
+
+## 数学参考算例
+
+| 卷 | 主题 | 中文版 |
+| --- | --- | --- |
+| 01 | 代数、形式级数与离散数论 | [Markdown](02_数学参考算例专轨_Y-HEC三卷本/01_视界效率运算法则数学参考算例第一卷_代数_形式级数与离散数论篇.md) · [PDF](05_中文全卷论文版PDF_Y-HEC五卷/MATH_01_01_视界效率运算法则数学参考算例第一卷_代数_形式级数与离散数论篇.pdf)（20 页） |
+| 02 | 分析余项、快慢两拍折叠与正定配方法 | [Markdown](02_数学参考算例专轨_Y-HEC三卷本/02_视界效率运算法则数学参考算例第二卷_分析余项_快慢两拍折叠与正定配方法篇.md) · [PDF](05_中文全卷论文版PDF_Y-HEC五卷/MATH_02_02_视界效率运算法则数学参考算例第二卷_分析余项_快慢两拍折叠与正定配方法篇.pdf)（19 页） |
+| 03 | 组合谱图、商核分离与离散状态防漏 | [Markdown](02_数学参考算例专轨_Y-HEC三卷本/03_视界效率运算法则数学参考算例第三卷_组合谱图_商核分离与离散状态防漏篇.md) · [PDF](05_中文全卷论文版PDF_Y-HEC五卷/MATH_03_03_视界效率运算法则数学参考算例第三卷_组合谱图_商核分离与离散状态防漏篇.pdf)（18 页） |
+
+---
 
 ## Citation and license / 引用与许可
 
