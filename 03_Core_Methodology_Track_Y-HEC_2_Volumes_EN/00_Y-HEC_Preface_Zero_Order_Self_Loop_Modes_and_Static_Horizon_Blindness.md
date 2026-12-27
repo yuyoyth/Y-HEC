@@ -18,7 +18,7 @@ To serve both cross-disciplinary synthesis and readers working in a single speci
 
 The Common Trunk opens with the **[Joint Introduction to Volumes 00 and 01: From Finite Operations to Infinity -- How Far Do We Actually Need to Compute?](#het-vol00-joint-intro)** and continues with the introduction to this volume, Definition 0.1, and Sections 1 through 5.
 
-It uses finite differences, elementary probability (mean and variance of independent random variables), and finite-dimensional linear algebra -- $2 \times 2$ block matrices, idempotent projections, and rational completion of squares $Q = L D L^{\mathsf{T}}$ for symmetric positive-definite matrices with positive leading principal minors -- to prove Theorems 0.1 through 0.4.
+It uses finite differences, elementary probability (mean and variance of independent random variables), and finite-dimensional linear algebra -- $2 \times 2$ block matrices, idempotent projections, and rational completion of squares $Q = L D L^{\mathsf{T}}$ for rational symmetric matrices with positive leading principal minors -- to prove Theorems 0.1 through 0.4.
 
 The four applications in Section 6 cover analytic number theory, quantum field theory, stochastic analysis, and deep neural networks. Each can be read independently. Section 7 offers reading paths through the five volumes organized by the quantity sought.
 
@@ -291,13 +291,15 @@ Part of a system's energy may leave the state currently monitored and re-enter s
 
 A term may contribute zero to the instantaneous rate of change of total energy, yet still alter the system's direction of motion and thereby alter the subsequent rate of dissipation.
 
+Mori [8] used projection to separate selected variables from the orthogonal component. Zwanzig [9] studied memory effects after variables are eliminated. Here the return path runs through a single intermediate value. The 25 sent outside the window at the first step is precisely the input needed at the second.
+
 We must therefore distinguish two questions.
 
 **Has a component that is not visible in our current observation ceased to affect subsequent steps of the computation?**
 
 **May a quantity that cancels out at the present instant also be deleted from the evolution rule governing the next step?**
 
-Answering these questions requires looking beyond isolated single-step results to examine how adjacent two-step and multi-step updates transfer, interact, return, and cancel.
+To answer these questions, we track how contributions pass from one step to the next, interact, return or cancel.
 
 We call this study of transfer, interaction, return, and cancellation across adjacent steps **intermediate-state operations** (or **intermediate-state calculus**).
 
@@ -359,7 +361,7 @@ Placing the three cases side by side makes their relationship clear.
 
 | Question Examined | Behavior of the Same Remainder $R_n(x) = x^{n+1}$ |
 | :--- | :--- |
-| Polynomial coefficients up to a fixed degree (e.g., degree $\le 3$) | Zero contribution after finitely many steps ($n \ge 3$) |
+| Polynomial coefficients through a fixed degree $K$ | Zero contribution for $n\ge K$, hence for $n\ge3$ in the cubic example |
 | Error at a fixed value $0 < x < 1$ (e.g., $x = \frac{1}{2}$) | Strictly positive at finite $n$, tending to $0$ as $n$ grows |
 | Observation point $x_n = 2^{-1/(n+1)}$ varying with $n$ | Equal to $\frac{1}{2}$ for every finite step $n \ge 0$ |
 
@@ -381,11 +383,11 @@ In classical analysis of elementary functions, coordinate graphs are routinely c
 
 Making this intrinsic correspondence explicit clarifies both the validity boundary of coordinate trend inspection and the starting point of exact algebraic formulation.
 
-On the one hand, before a process passes its critical horizon, agreement or proximity across a finite set of initial points does not determine subsequent trend separation. Comparing the exponential sequence $3^n$ with the quadratic sequence $2n^2 + 1$, the two take identical values $1, 3, 9$ at $n = 0, 1, 2$ and separate only at $n = 3$ into $27$ and $19$.
+On the one hand, before a process passes its critical horizon, agreement or proximity across a finite set of initial points does not determine subsequent trend separation. Comparing the exponential sequence $3^n$ with the quadratic sequence $2n^2 + 1$, the two take identical values $1, 3, 9$ at $n = 0, 1, 2$ and first differ at $n = 3$, where their values are $27$ and $19$, respectively.
 
 On the other hand, once analysis moves from scalar functions of a single real variable to high-dimensional state spaces, noncommutative operator products, or multiscale partial differential equations, direct coordinate graphing is no longer available, and trend comparison must rest directly on algebraic step relations.
 
-For the difference sequence $d_n = 3^n - (2n^2 + 1)$, neither graphical aid nor repeated differentiation or inequality scaling is required: the single-step algebraic identity
+For $d_n = 3^n - (2n^2 + 1)$, no graph, repeated differentiation or bounding argument is needed. We use the single-step identity
 
 $$
 d_{n+1} = 3d_n + 4n(n-1),
@@ -415,7 +417,7 @@ And for the parts that remain unresolved, how should they be retained explicitly
 
 These questions arise across many branches of mathematics and physics.
 
-In generating products of integers, they appear as how many orders of factor products must be retained within a bounded scale.
+For integer products, how many factors can a product contain and still lie within the prescribed range?
 
 In discrete recurrences, they appear as shifts, cross terms, and cancellations between adjacent steps.
 
@@ -466,7 +468,7 @@ In recursive computation, wave transport, multilayer networks, and multiplicativ
 
 Two elementary modeling conventions underlie everything that follows.
 
-- **Premise I (Counting ordered $M$-step action sequences on a one-dimensional scale axis)**: Suppose each step multiplies the current integer position by a factor chosen from a prescribed set, and a counter is placed at each integer scale $n \ge 1$.
+- **Premise I (Counting ordered $M$-step action sequences on a one-dimensional scale axis)**: Start with a single count at $1$. At each step multiply the current position by a factor from a prescribed set of positive integers. At each scale $n\ge1$ count the ordered sequences ending there at that step.
 
 At step $M$, the coefficient recorded at scale $n$ counts the **multiplicity of $M$-step ordered action sequences $(d_1, d_2, \dots, d_M)$ whose product $d_1 d_2 \cdots d_M$ equals $n$**: each distinct ordered $M$-tuple landing at $n$ adds $+1$ to the counter at $n$.
 
@@ -486,7 +488,7 @@ For every nonzero $h \in \mathbb{F}^d$, the distinct pairs $(c_0, \delta_1)$ and
 
 Observing two linear combinations $y^{(1)} = c_0 + \lambda_1 \delta_1$ and $y^{(2)} = c_0 + \lambda_2 \delta_1$ at any distinct known multipliers $\lambda_1 \neq \lambda_2$ recovers $(c_0, \delta_1)$ uniquely.
 
-In particular, under a constant per-step increment $\delta_1$, consecutive steps $(\lambda_1, \lambda_2) = (1, 2)$ give $y_1 = c_0 + \delta_1$ and $y_2 = c_0 + 2\delta_1$, whose inverse matrix has integer entries and determinant $+1$.
+In particular, under a constant per-step increment $\delta_1$, consecutive steps $(\lambda_1, \lambda_2) = (1, 2)$ give $y_1 = c_0 + \delta_1$ and $y_2 = c_0 + 2\delta_1$. The observation matrix has an integer inverse with determinant $+1$.
 
 *(Notation for $\delta_1$ in two settings)*: We use the symbol $\delta_1$ in two standard settings distinguished by their ambient spaces.
 
@@ -516,7 +518,7 @@ At $M = 3$, three ordered triples with $1$ in different positions -- $(5, 1, 1)$
 
 For general $M$, choosing $1$ step for $\times 5$ and $M - 1$ steps for $\times 1$ produces $\binom{M}{1} = M$ ordered sequences at $n = 5$ (and on $[1, 125)$, choosing $2$ steps for $\times 5$ and $M - 2$ for $\times 1$ produces $\binom{M}{2} = \frac{M(M - 1)}{2}$ sequences at $n = 25$).
 
-At $M = 100$, the multiplicity at $n = 5$ in the $M$-th mixed power grows from the unit-free value $1$ to $100$ ($+99$ identity-padded copies), an effect we term **binomial idle-loop inflation**.
+At $M=100$, the mixed power has multiplicity $100$ at $n=5$. The cumulative unit-free sum through that step counts $1$ hit there. The extra $99$ copies arise from padding with the identity, an effect we call **binomial idle-loop inflation**.
 
 2. **Example 2 (Signed amplitudes across $N$ sites: diagonal squares masking off-diagonal cross products).**
 
@@ -524,7 +526,7 @@ Given a real vector of signed amplitudes $u = (u_1, \dots, u_N)^{\mathsf{T}} \in
 
 From $(\sum_{i=1}^N u_i)^2 = \sum_{i=1}^N u_i^2 + 2\sum_{1 \le i < j \le N} u_i u_j$, evaluate the alternating vector $u = (1, -1, 1, -1)^{\mathsf{T}}$: the exact off-diagonal sum is $S_{\mathrm{off}}(u) = 2(-1 + 1 - 1 - 1 + 1 - 1) = -4$, while the diagonal sum $S_{\mathrm{diag}}(u) = \sum_{i=1}^4 u_i^2 = 1 + 1 + 1 + 1 = +4$ depends only on individual coordinates and is nonnegative over $\mathbb{R}$.
 
-Note the observational distinction: if only the single scalar $(\sum_{i=1}^4 u_i)^2 = 0$ is measured without access to $u$ or $S_{\mathrm{diag}}$, $S_{\mathrm{off}}$ cannot be recovered from $0$ alone (for $u = 0$ and $2u$ also yield total square $0$, with $S_{\mathrm{off}} = 0$ and $-16$ respectively).
+Note the observational distinction: if only the single scalar $(\sum_{i=1}^4 u_i)^2 = 0$ is measured without access to $u$ or $S_{\mathrm{diag}}$, $S_{\mathrm{off}}$ cannot be recovered from $0$ alone (the zero vector and $2u$ both give a squared total of $0$, but their off-diagonal sums are $0$ and $-16$, respectively).
 
 When the coordinates $u_i$ or their squares $u_i^2$ are available, omitting the subtraction of $S_{\mathrm{diag}} = +4$ shifts the result from $-4$ to $0$.
 
@@ -550,11 +552,11 @@ These examples highlight two distinct regimes that must be kept separate through
 
 In the **restricted single-sum observation regime** on $\mathbb{F}^d \oplus \mathbb{F}^d$, only $y_1 = c_0 + \delta_1$ is observed (for instance $y_1 = 10$, which could arise from $(7, 3)$, $(0, 10)$, or $(12, -2)$), so a single reading does not contain enough information to recover the two components.
 
-Recovery then requires a second measurement at a distinct known multiplier; under a constant per-step increment, taking $y_2 = c_0 + 2\delta_1$ yields $(c_0, \delta_1) = (2y_1 - y_2,\, y_2 - y_1)$ via the **unimodular integer matrix** $\bigl(\begin{smallmatrix} 2 & -1 \\ -1 & 1 \end{smallmatrix}\bigr)$ (an integer matrix of determinant $\pm 1$, whose inverse also has integer entries).
+For two free components, recovery within this family requires a distinct known second multiplier. Under a constant per-step increment, taking $y_2 = c_0 + 2\delta_1$ yields $(c_0, \delta_1) = (2y_1 - y_2,\, y_2 - y_1)$ via the **unimodular integer matrix** $\bigl(\begin{smallmatrix} 2 & -1 \\ -1 & 1 \end{smallmatrix}\bigr)$ (an integer matrix of determinant $\pm 1$, whose inverse also has integer entries).
 
 In the **fully observed state-space regime**, by contrast, the entire vector $x \in \mathbb{F}^d$ or quadratic form is observed directly, and the stationary or common-mode part lies in a known linear subspace.
 
-Applying an idempotent linear projection such as $C_d = I_d - \frac{1}{d}\mathbf{1}_d \mathbf{1}_d^{\mathsf{T}}$ removes that subspace at the outset, while transferring removed baselines to separate accounting coordinates preserves closed-system totals.
+Applying an idempotent linear projection such as $C_d = I_d - \frac{1}{d}\mathbf{1}_d \mathbf{1}_d^{\mathsf{T}}$ removes that subspace at the outset, while transferring removed baselines to separate accounting coordinates preserves closed-system totals. For a rational symmetric coupling matrix, test positive definiteness separately by completing squares via $LDL^{\mathsf T}$.
 
 Sections 1 through 5 introduce **Y-HEC** and **Y-HEC Rules I--IV** through five questions.
 
@@ -566,9 +568,9 @@ Sections 3 through 5 prove nonidentifiability from a single additive observation
 
 ### Preliminaries Ahead of Definition 0.1
 
-We first introduce three constructions from elementary algebra and probability before stating Definition 0.1.
+We introduce three algebraic constructions before stating Definition 0.1.
 
-- **1. Linear sections, idempotent projections, and split short exact sequences**: Let $q_{\mathrm{step}} : \mathcal{V} \to \mathcal{S}_{\mathrm{step}}$ be a surjective $\mathbb{F}$-linear map with kernel $\mathcal{V}_{\Delta m = 0} := \ker q_{\mathrm{step}}$.
+- **1. Linear sections, idempotent projections, and split short exact sequences**: Let $q_{\mathrm{step}} : \mathcal{V} \to \mathcal S_{\mathrm{step}}$ be a surjective $\mathbb{F}$-linear map with kernel $\mathcal V_{\Delta m = 0} := \ker q_{\mathrm{step}}$.
 
 Choose an $\mathbb{F}$-linear right inverse (linear section) $j_{\mathrm{step}} : \mathcal{S}_{\mathrm{step}} \to \mathcal{V}$ satisfying $q_{\mathrm{step}} \circ j_{\mathrm{step}} = I_{\mathcal{S}_{\mathrm{step}}}$.
 
@@ -582,7 +584,7 @@ Separately, for a symmetric matrix $Q \in \mathbb{Q}^{n \times n}$ whose leading
 
 A chain of two-sided ideals $\mathcal{A} \supseteq \mathcal{I}_1 \supseteq \mathcal{I}_2 \supseteq \cdots$ satisfying $\mathcal{I}_a \mathcal{I}_b \subseteq \mathcal{I}_{a+b}$ for all $a, b \ge 1$ is called a **descending filtration**.
 
-In multiplicative scale-convolution models where $\delta_u * \delta_v = \delta_{uv}$ and $\mathcal{I}_r := \{w \in \mathcal{A} : \operatorname{supp}(w) \subseteq [s_r, \infty)\}$, $\mathcal{I}_a \mathcal{I}_b \subseteq \mathcal{I}_{a+b}$ holds whenever the increasing thresholds $1 < s_1 < s_2 < \cdots \to +\infty$ satisfy the **multiplicative threshold inequality $s_a s_b \ge s_{a+b}$** for all $a, b \ge 1$.
+In multiplicative scale-convolution models where $\delta_u * \delta_v = \delta_{uv}$ and $\mathcal I_r := \{w \in \mathcal{A} : \operatorname{supp}(w) \subseteq [s_r, \infty)\}$, $\mathcal I_a \mathcal I_b \subseteq \mathcal I_{a+b}$ holds whenever the increasing thresholds $1 < s_1 < s_2 < \cdots \to +\infty$ satisfy the **multiplicative threshold inequality** $s_a s_b \ge s_{a+b}$ for all $a, b \ge 1$.
 
 For instance, geometric thresholds $s_r = s_1^r$ ($s_1 > 1$) satisfy $s_a s_b = s_{a+b}$, whereas strict monotonicity $s_1 < s_2$ without $s_1^2 \ge s_2$ is insufficient ($s_1 = 2, s_2 = 5$ gives $2 \times 2 = 4 < 5$).
 
@@ -590,7 +592,7 @@ When each cross-step contributes a factor in $\mathcal{I}_1$, at least $r$ cross
 
 The quotient map $\pi_{W_m} : \mathcal{A} \twoheadrightarrow \mathcal{A} / \mathcal{I}_{m+1}$ represents observation inside the finite window $W_m := [1, s_{m+1})$, mapping every element supported in $[s_{m+1}, \infty)$ to zero; in particular, every $V_{\ge 1} \in \mathcal{I}_1$ satisfies the finite-window vanishing property $\pi_{W_m}(V_{\ge 1}^r) = 0$ for all $r > m$.
 
-- **3. Observation fibers, Quotient-Kernel Visible Deficit Rank $\nu(H, B)$, and elementary moments**: For any map $q : X \to Q$, its **equivalence-relation kernel** $\mathcal{E}(q) := \{(x, x') \in X \times X : q(x) = q(x')\}$ collects all input pairs lying in the same observation fiber $q(x) = q(x')$; a target map $f : X \to Z$ is uniquely determined by $q(x)$ on $q(X)$ if and only if $\mathcal{E}(q) \subseteq \mathcal{E}(f)$.
+- **3. Observation fibers and Quotient-Kernel Visible Deficit Rank $\nu(H, B)$**: For any map $q : X \to Q$, its **equivalence-relation kernel** $\mathcal{E}(q) := \{(x, x') \in X \times X : q(x) = q(x')\}$ collects all input pairs lying in the same observation fiber $q(x) = q(x')$; a target map $f : X \to Z$ is uniquely determined by $q(x)$ on $q(X)$ if and only if $\mathcal{E}(q) \subseteq \mathcal{E}(f)$.
 
 For finite-dimensional linear maps $H \in \mathbb{F}^{r \times n}$ and $B \in \mathbb{F}^{s \times n}$, the dimension of unresolved target variation on $\ker H$, namely $\nu(H, B) := \dim_{\mathbb{F}} B(\ker H) = \operatorname{rank}\binom{H}{B} - \operatorname{rank} H$, is called the **Quotient-Kernel Visible Deficit Rank** ($\nu(H, B) = 0 \iff \exists F,\ B = F H$).
 
@@ -664,7 +666,7 @@ $$
 
 - **Zero-Order Self-Loop Modes ($\mathcal{V}_{\Delta m = 0} = \ker q_{\mathrm{step}}$)**: Across our models, this subspace is given explicitly by an operator kernel or fixed-scale line.
 
-Its four concrete forms are the multiplicative unit line $\mathbb{F} \cdot \delta_1$, the constant baseline coordinate in $(c_0, \{\Delta f_k\})$, the diagonal subspace $\{Q_{\operatorname{diag}(A)}\}$, and the common-offset line $\operatorname{span}\{\mathbf{1}_d\} \subset \mathbb{F}^d$.
+Examples include the multiplicative unit line $\mathbb{F} \cdot \delta_1$, the constant baseline coordinate in $(c_0, \{\Delta f_k\})$, the diagonal subspace $\{Q_{\operatorname{diag}(A)}\}$, and the common-offset line $\operatorname{span}\{\mathbf{1}_d\} \subset \mathbb{F}^d$. Constant sequences also form the kernel of the forward difference operator.
 
 Next, on the sequence space $\mathbb{F}^{\mathbb{N}_0}$ with sequences $u = (u_0, u_1, u_2, \dots)$, define the single-step left shift $(E u)_k := u_{k+1}$ (so $(E^n u)_k = u_{k+n}$, with $E^0 = I$) and the coordinate-multiplication operator $(M u)_k := k u_k$, whose square is $(M^2 u)_k = k^2 u_k$ *(distinguish the operator $M$ on $\mathbb{F}^{\mathbb{N}_0}$ from the integer iteration count $M$ in $(U_0 + V_{\ge 1})^M$ below)*.
 
@@ -694,7 +696,7 @@ Applying the window quotient $\pi_{[1, 25)}$ (annihilating all $\delta_n$ with $
 
 - **Pure cross-step element $v = \delta_5$**: $\pi_{[1, 25)}(v) = \delta_5$, while $\pi_{[1, 25)}(v^{*r}) = 0$ for every $r \ge 2$ since $5^r \ge 25$, so the cumulative sum $\sum_{r=1}^M \pi_{[1, 25)}(v^{*r}) = \delta_5$ stabilizes at coefficient $1$ after step $1$.
 
-- **Mixed $M$-th power $(\delta_1 + v)^{*M}$**: Eq. (1.3) yields $\pi_{[1, 25)}((\delta_1 + v)^{*M}) = \delta_1 + \binom{M}{1}\delta_5 = \delta_1 + M\delta_5$, whose coefficient at $n = 5$ grows linearly as $1, 4, 100 \to \infty$ for $M = 1, 4, 100 \to \infty$.
+- **Mixed $M$-th power $(\delta_1 + v)^{*M}$**: Eq. (1.3) yields $\pi_{[1, 25)}((\delta_1 + v)^{*M}) = \delta_1 + \binom{M}{1}\delta_5 = \delta_1 + M\delta_5$, whose coefficient at $n=5$ is $M$ at step $M$. For instance, $M=1,4,100$ gives $1,4,100$, respectively. The growth is linear.
 
 *(Terminology note)*: Whenever subsequent chapters refer to the number of "multiplicative paths" or "trajectories" at integer scale $n$, this means precisely the multiplicity of ordered factor sequences $(d_1, \dots, d_M)$ with product $n$.
 
@@ -707,16 +709,18 @@ The table below lists four elementary algebraic settings in which standard compa
 
 In the first row of the table below, $\sum_{n=1}^N a_n n^{-s}$ denotes a formal linear combination of **formal multiplicative basis monomials** $\{n^{-s}\}_{n \ge 1}$ multiplied by $a^{-s} \cdot b^{-s} = (ab)^{-s}$ with formal identity $1^{-s} = 1$ (isomorphic to $\delta_a * \delta_b = \delta_{ab}$, and not evaluated numerically at a complex scalar $s$).
 
+The combinatorial interpretation of binomial coefficients [10] explains the multiplicity. A single advance can occupy any one of the available steps, with the identity at every other step. The endpoint stays fixed while the number of ordered paths to it grows.
+
 In the fourth row of the table below we add the same offset $m\mathbf{1}_d$ to two zero-mean vectors $z_q,z_k\in\mathbb F^d$, where $m=m_\ell$ is the common-mode amplitude.
 
 | Elementary Channel | Elementary Carrier Space | Zero-Step / Diagonal Subspace $\mathcal{V}_{\Delta m=0}$ | Cross-Step Idempotent Projector $\mathcal{Q}_{\Delta m\ge 1}$ | Effect of Compact Unseparated Notation |
 | :---: | :--- | :--- | :--- | :--- |
 | **Channel I** | Formal monomial sums $\bigoplus_{n \ge 1} \mathbb{F} n^{-s}$ (formal unit $1^{-s} = 1$) | Unit-monomial line $\mathbb{F} \cdot 1^{-s}$ | Unit-removal projector $\sum_{n \ge 1} a_n n^{-s} \mapsto \sum_{n \ge 2} a_n n^{-s}$ | Retaining a nonzero $a_1 1^{-s}$ inside $\sum_{n \ge 1} a_n n^{-s}$ prevents high product powers from vanishing at $n = 1$ |
 | **Channel II** | Quadratic forms $\{Q_A(u) = u^{\mathsf{T}} A u : A^{\mathsf{T}} = A\}$ on $\mathbb{F}^N$ | Diagonal subspace $\{Q_{\operatorname{diag}(A)}\}$ | Off-diagonal projector $Q_A \mapsto Q_{A - \operatorname{diag}(A)} = 2\sum_{i < j} A_{ij} u_i u_j$ | Subtracting $Q_{\operatorname{diag}(A)}$ removes $\sum_{i=1}^N A_{ii} u_i^2$ (for $A = \mathbf{1}_N \mathbf{1}_N^{\mathsf{T}}$ with $A_{ii} = 1$, $(\sum_{i=1}^N u_i)^2 = \sum_{i=1}^N u_i^2 + 2\sum_{i < j} u_i u_j$) |
-| **Channel III** | Baseline-increment pairs $(c_0, \{\Delta f_k\}_{k \ge 1}) \in \mathbb{F} \oplus \mathbb{F}^{\mathbb{N}_{\ge 1}}$ | Constant baseline line $\mathbb{F} \oplus \{0\}$ | Baseline-removal endomorphism $(c_0, \{\Delta f_k\}) \mapsto (0, \{\Delta f_k\})$ | Summing $a_k = c_0 + \Delta f_k$ adds $N c_0$, and for $H_A > H_B > 0, C_0 > 0$ compresses $(H_A + C_0)/(H_B + C_0)$ below $H_A/H_B$ |
+| **Channel III** | Baseline-increment pairs $(c_0, \{\Delta f_k\}_{k \ge 1}) \in \mathbb{F} \oplus \mathbb{F}^{\mathbb{N}_{\ge 1}}$ | Constant baseline line $\mathbb{F} \oplus \{0\}$ | Baseline-removal endomorphism $(c_0, \{\Delta f_k\}) \mapsto (0, \{\Delta f_k\})$ | Summing $a_k = c_0 + \Delta f_k$ adds $N c_0$. For real $H_A>H_B>0$ and $C_0>0$, adding the same baseline puts $(H_A + C_0)/(H_B + C_0)$ below $H_A/H_B$ |
 | **Channel IV** | Multichannel vector space $\mathbb{F}^d$ ($d \ge 2$) | Common-offset line $\operatorname{span}\{\mathbf{1}_d\}$ | Mean-centering matrix $C_d = I_d - \frac{1}{d}\mathbf{1}_d \mathbf{1}_d^{\mathsf{T}}$ | The offset shifts the bilinear dot product by $+dm^2$ (nonnegative over $\mathbb{R}$) |
 
-*(Correspondence with Section 6)*: In Section 6, Channel I maps to Application A (multiplicative series in number theory), Channel II to the quadratic-operator and stochastic-square subtractions in Applications B and C, Channel III to multi-shell baseline removal across cutoff sums, and Channel IV to Application D (channel centering in neural networks).
+*(Correspondence with Section 6)*: In Section 6, Channel I maps to Application A (multiplicative series in number theory), Channel II to the quadratic-operator and stochastic-square subtractions in Applications B and C, Channel III to baseline removal in sums over successive layers, and Channel IV to Application D (channel centering in neural networks).
 
 - **Worked Four-Site Example**: On $u = (1, -1, 1, -1)^{\mathsf{T}}$, the off-diagonal cross-product sum is $S_{\mathrm{off}} = 2(-1 + 1 - 1 - 1 + 1 - 1) = -4$, whereas $(\sum_{i=1}^4 u_i)^2 = 0$ includes the diagonal sum $S_{\mathrm{diag}} = \sum_{i=1}^4 u_i^2 = +4$.
 
@@ -778,6 +782,8 @@ The unadjusted sum is $\sum_{k=1}^5 a_k=5c_0+f_6-f_1=15$, exceeding the net disp
 <a id="het-vol00-q3"></a>
 ## Section 3. Question III (Identifiability from a Single Observation): Nonidentifiability of Additive Components vs. Projection on Known Subspaces (Theorem 0.2)
 
+Darouach [5] studied how to recover a prescribed functional of the state from the outputs of a linear system. A single additive observation already gives the sum. How much freedom remains in the baseline and in the increment?
+
 ### 3.1 Full-Vector Subspace Projection vs. Single-Beat Additive Observation: Opposite Perturbations and the Anti-Diagonal Nullspace
 
 Suppose we wish to recover a stationary component $c_0$ or an increment $\delta_1$ from observations.
@@ -786,7 +792,7 @@ Two fundamentally different observation models must be distinguished by specifyi
 
 In the **full-vector subspace model**, the observer measures the entire vector $x \in \mathbb{F}^d$ ($H = I_d$), and the two components are constrained a priori to complementary subspaces $\mathbb{F}^d = \operatorname{span}\{\mathbf{1}_d\} \oplus \ker(\mathbf{1}_d^{\mathsf{T}})$, so $x = \bar{x}\mathbf{1}_d + z$ with $\mathbf{1}_d^{\mathsf{T}} z = 0$.
 
-Relative to the centered target $B_{\mathrm{cent}}(x) = C_d x = z$, full observation $H = I_d$ has zero deficit rank $\nu(I_d, C_d) = 0$ and recovers $z = C_d x$ directly (note that if one instead observed *only* the centered output $H = C_d$, then $\ker C_d = \operatorname{span}\{\mathbf{1}_d\}$ would leave the mean target $\Pi_{\Delta m = 0}^{(d)}$ unidentifiable with $\nu(C_d, \Pi_{\Delta m = 0}^{(d)}) = 1$).
+For the centered target $B_{\mathrm{cent}}(x) = C_d x = z$, full observation $H = I_d$ has zero deficit rank $\nu(I_d, C_d) = 0$ and recovers $z = C_d x$ directly (note that if one instead observed *only* the centered output $H = C_d$, then $\ker C_d = \operatorname{span}\{\mathbf{1}_d\}$ would leave the mean target $\Pi_{\Delta m = 0}^{(d)}$ unidentifiable with $\nu(C_d, \Pi_{\Delta m = 0}^{(d)}) = 1$). We can also read $a_1$ from the coefficient list.
 
 In the **restricted single-beat additive model**, by contrast, the state consists of **two unrestricted unknown vectors** $(c_0, \delta_1)^{\mathsf{T}} \in \mathcal{X}_{\mathrm{dyn},d} = \mathbb{F}^d \oplus \mathbb{F}^d$ ($2d$ degrees of freedom), while the sensor records only their $d$-dimensional sum.
 
@@ -796,9 +802,13 @@ $$
 
 For $d = 1$, $(c_0, \delta_1) = (7, 3)$ and $(12, -2)$ both give $7 + 3 = 12 + (-2) = 10$.
 
+Shannon [1] studied how a receiver can distinguish messages. Here even perfect transmission delivers the same number, 10, in both cases. The distinction between the two inputs disappears when the sum is formed.
+
 For every $c \in \mathbb{F}^d \setminus \{0\}$, the perturbation $(+c, -c)^{\mathsf{T}}$ leaves the sum unchanged, since $(c_0 + c) + (\delta_1 - c) = c_0 + \delta_1$. These perturbations span the **anti-diagonal nullspace** $\ker \Pi_{\mathrm{static}}$ and are invisible to a single observation of the sum.
 
 Because $(0, 0)^{\mathsf{T}}$ and $(c, -c)^{\mathsf{T}}$ ($c \neq 0$) produce the identical observation $0 \in \mathbb{F}^d$ while having distinct first components $0 \neq c$, no function $F : \mathbb{F}^d \to \mathbb{F}^d$ -- linear or arbitrarily nonlinear -- can satisfy $F(\Pi_{\mathrm{static}}(c_0, \delta_1)) = c_0$ across $\mathbb{F}^d \oplus \mathbb{F}^d$.
+
+Montanari et al. [6] test target observability in networks by asking whether the observation row space contains the target rows. Here the opposite shifts exhibit two inputs witnessing failure of that test. The same pair also rules out nonlinear reconstruction.
 
 <a id="het-vol00-thm02"></a>
 ### Theorem 0.2 (Nonidentifiability from a Single Sum on a Two-Component Direct-Sum Space and Idempotent Complement Projections on Split Spaces)
@@ -841,9 +851,11 @@ When $\Delta m=0$, both observations have the same multiplier. The determinant v
 
 ### 3.2 Related Subtraction Procedures Across Different Fields
 
-Theorem 0.2 explains why analogous subtraction rules arose independently across distinct disciplines. Section 6 examines the four applications and proves Corollary 0.1.
+Theorem 0.2 gives a common observation criterion for these subtraction procedures. Section 6 examines four applications and proves Corollary 0.1.
 
-Whenever a single snapshot records only an unseparated sum $c_0 + \delta_1 = y$, every pair on the fiber $c_0 + \delta_1 = y$ produces the exact same datum; the need for an explicit projection or two-step measurement becomes apparent only when repeated summation, squaring, or layer composition amplifies the retained baseline.
+A single reading $c_0+\delta_1=y$ is the same for every pair on that fiber. Different target values on the fiber already show that more information is needed. Repeated summation, squaring or composition across layers can amplify the effect of the baseline.
+
+The geometric approach of Wonham [4] directs attention to the unobservable directions. Zhang, Fernando, and Darouach [7] measure the information added by the target rows through a rank difference. Here that difference is the dimension of the image of the observation nullspace under the target map.
 
 ---
 
@@ -877,13 +889,15 @@ The table illustrates this drift with $c_0=2$ and $f_k=-6/k$. Since $f_k\to0$, t
 
 On a real probability space $(\Omega, \mathcal{F}, \mathbb{P})$, let $\{\xi_i\}_{i \ge 1}$ be an infinite sequence of mutually independent random variables with $\mathbb{E}[\xi_i] = 0$ and common variance $\mathbb{E}[\xi_i^2] = \sigma_0^2 > 0$ (for example, an independent **Rademacher sequence** in which each $\xi_i$ takes values $+1$ and $-1$ with probability $\frac{1}{2}$ each, so $\sigma_0^2 = 1$).
 
-For $N \ge 2$, our goal is to measure the per-site nearest-neighbor cross-correlation $Q_N^{\mathrm{off}} / N$ and prove that it converges in mean square to $0$ as $N \to \infty$, when the local quadratic sum over $|i - j| \le 1$ decomposes as
+For $N \ge 2$, our goal is to measure the per-site nearest-neighbor cross-correlation $Q_N^{\mathrm{off}} / N$ and prove that it converges in mean square to $0$ as $N \to \infty$, when the local quadratic sum over $1\le i,j\le N$ with $|i-j|\le1$ decomposes as
 
 $$
 Q_N \;:=\; \sum_{|i - j| \le 1} \xi_i \xi_j \;=\; \underbrace{\sum_{i=1}^{N} \xi_i^2}_{Q_N^{\mathrm{diag}}\ (\Delta k = 0)} \;+\; \underbrace{2 \sum_{i=1}^{N-1} \xi_i \xi_{i+1}}_{Q_N^{\mathrm{off}}\ (\Delta k = 1)}. \tag{4.2}
 $$
 
 By independence and zero mean, $\mathbb{E}[Q_N^{\mathrm{off}}] = 0$ and $\operatorname{Var}(Q_N^{\mathrm{off}}) = 4(N - 1)\sigma_0^4$, so $\mathbb{E}[(Q_N^{\mathrm{off}} / N)^2] = \frac{4(N - 1)}{N^2}\sigma_0^4 \to 0$ as $N \to \infty$ (root-mean-square decay $\frac{2\sqrt{N - 1}}{N}\sigma_0^2 = O(N^{-1/2}) \to 0$).
+
+By the product rule for moments of independent variables [12], even two distinct edges sharing an endpoint leave a factor of mean zero that occurs only once. Thus only repeated edges contribute to the finite-sample variance. The limit uses the moment assumptions on every prefix of the same sequence.
 
 Retaining the nonnegative diagonal sum $Q_N^{\mathrm{diag}} = \sum_{i=1}^N \xi_i^2$, however, shifts the expectation to $\mathbb{E}[Q_N] = N\sigma_0^2 \to +\infty$ and $\mathbb{E}[Q_N / N] = \sigma_0^2 > 0$. For Rademacher variables $\xi_i \in \{\pm 1\}$, $Q_N^{\mathrm{diag}} \equiv N$ has zero variance, yet its positive mean $N$ still diverges linearly.
 
@@ -909,6 +923,8 @@ Second, after removing the baseline, consider the five-dimensional two-scale sym
 
 This matrix combines one single-coordinate mode with two coupled $2 \times 2$ blocks and has positive leading principal minors $(3, 27, 27, 432, 864)$.
 
+The pivots of symmetric elimination [13] serve two purposes here. Each pivot weights a completed square, and each successive product of pivots gives the corresponding leading principal minor. Both checks use only rational arithmetic.
+
 Completing squares block by block -- $9v_2^2 - 6v_2 v_3 + 2v_3^2 = 9(v_2 - \frac{1}{3}v_3)^2 + v_3^2$ and $16v_4^2 - 8v_4 v_5 + 3v_5^2 = 16(v_4 - \frac{1}{4}v_5)^2 + 2v_5^2$ -- gives the exact rational identity
 
 $$
@@ -927,7 +943,9 @@ $$
 \langle q_{L,i}, k_{L,j} \rangle = \langle z_{q,i}, z_{k,j} \rangle + d M^q_{L,i} M^k_{L,j}
 $$
 
-Over $\mathbb{R}^d$, when $z_{q,i}, z_{k,j} \neq 0$, the resulting cosine equals $\frac{\langle z_{q,i}, z_{k,j} \rangle + d M^q_{L,i} M^k_{L,j}}{\sqrt{(\lVert z_{q,i} \rVert_2^2 + d (M^q_{L,i})^2)(\lVert z_{k,j} \rVert_2^2 + d (M^k_{L,j})^2)}}$, which approaches $+1$ under large offsets of matching sign ($M^q_{L,i} M^k_{L,j} > 0$) and $-1$ under large offsets of opposite sign.
+Fix nonzero real zero-sum vectors $z=z_{q,i},w=z_{k,j}$ and write $a=M^q_{L,i},b=M^k_{L,j}$. The shifted cosine is $\frac{\langle z,w\rangle+dab}{\sqrt{(\lVert z\rVert^2+da^2)(\lVert w\rVert^2+db^2)}}$. If both offsets grow without bound in absolute value and their product eventually has a fixed sign, the cosine tends to that sign.
+
+Higham [14] distinguishes perturbations of the data from errors in the computation. We can therefore set rounding aside and ask how a common offset alone can make two directions appear nearly parallel, even with exact inner products and norms.
 
 In our $\mathbb{R}^4$ example $z_q = (2, -2, 1, -1)^{\mathsf{T}}$ and $z_k = (1, -1, 2, -2)^{\mathsf{T}}$ (inner product $8$, cosine $0.80$), $M^q_{5,i} = M^k_{5,j} = 15$ shifts the inner product to $908$ and the cosine to $\frac{908}{910} \approx 0.9978$ (the effect of heterogeneous $+d M^q_{L,i} M^k_{L,j}$ on normalized exponential weights is examined in Section 6.4, Application D).
 
@@ -950,7 +968,7 @@ Over $\mathbb{R}$, Eq. (4.1) takes $f_0=0$ and $\Delta f_k=f_{k+1}-f_k$. If $\li
 
 More generally, for a given $N \ge 2$ (or for all $N \ge 2$ along $\{\xi_i\}_{i \ge 1}$), assume $\mathbb{E}[\xi_i] = 0$, $\mathbb{E}[\xi_i^2] = \sigma_0^2$ ($1 \le i \le N$), $\mathbb{E}[\xi_i \xi_{i+1}] = 0$ ($1 \le i \le N - 1$), $\mathbb{E}[\xi_i \xi_{i+1} \xi_j \xi_{j+1}] = 0$ for all $1 \le i \neq j \le N - 1$, and $\mathbb{E}[\xi_i^2 \xi_{i+1}^2] = \sigma_0^4$ ($1 \le i \le N - 1$).
 
-Then $\mathbb{E}[Q_N^{\mathrm{off}}] = 0$ and $\operatorname{Var}(Q_N^{\mathrm{off}}) = 4(N - 1)\sigma_0^4$, and along $\{\xi_i\}_{i \ge 1}$ one has $\lim_{N \to \infty} \mathbb{E}[(Q_N^{\mathrm{off}} / N)^2] = 0$, whereas $\mathbb{E}[Q_N] = N\sigma_0^2 \to +\infty$ and $W_{\mathrm{squeeze}}(N) = 4N\sigma_0^2 \to +\infty$.
+Then $\mathbb{E}[Q_N^{\mathrm{off}}] = 0$ and $\operatorname{Var}(Q_N^{\mathrm{off}}) = 4(N - 1)\sigma_0^4$. If these conditions hold along the same sequence for every $N\ge2$ with a common $\sigma_0^2>0$, then $\lim_{N \to \infty} \mathbb{E}[(Q_N^{\mathrm{off}} / N)^2] = 0$, whereas $\mathbb{E}[Q_N] = N\sigma_0^2 \to +\infty$ and $W_{\mathrm{squeeze}}(N) = 4N\sigma_0^2 \to +\infty$.
 
 *(Shared-Bernoulli counterexample)*: Let $U$ take values $0$ and $1$ with probability $\frac{1}{2}$ each ($\mathrm{Bernoulli}(\frac{1}{2})$), independent of a sequence $\{\varepsilon_i\}_{i \ge 1}$ of independent Rademacher signs ($\mathbb{P}(\varepsilon_i = +1) = \mathbb{P}(\varepsilon_i = -1) = \frac{1}{2}$), and set $\xi_i := \sqrt{2}\sigma_0 U \varepsilon_i$.
 
@@ -986,7 +1004,7 @@ Since $\widetilde{L}^{-1} L$ has unit diagonal and $D$ is invertible diagonal, $
 
 4. Let $J(z) := \mathbf{1}_4^{\mathsf{T}} z = z_1 + z_2 + z_3 + z_4$; direct summation gives $J(z(0)) = 0$, $J(P_{\mathrm{restrip}}(z)) = 0$, and $J(P_{\mathrm{cyc}}(z)) = J(P_{\mathrm{diff}}(z)) = J(P_{\mathrm{iso}}(z)) = J(z)$, so induction on word length proves $J(P_w(z(0))) \equiv 0$. $\square$
 
-**Counterexample 0.3 (Omitting Diagonal Subtraction Violates the Cross-Site Accounting Identity).** For $u = (1, -1, 1, -1)^{\mathsf{T}}$, the total square is $S_{\mathrm{diag}}+S_{\mathrm{off}}=4-4=0$. Track the sum $E_{\mathrm{cross}} + R_{\mathrm{pair}} \equiv -4$ for $S_{\mathrm{off}} = -4$ from $(0, -4)$.
+**Counterexample 0.3 (Omitting Diagonal Subtraction Violates the Cross-Site Accounting Identity).** For $u = (1, -1, 1, -1)^{\mathsf{T}}$, the total square is $S_{\mathrm{diag}}+S_{\mathrm{off}}=4-4=0$. Let $E_{\mathrm{cross}}$ and $R_{\mathrm{pair}}$ be the contributions already counted and still to count. Starting at $(0,-4)$, track $E_{\mathrm{cross}}+R_{\mathrm{pair}}=S_{\mathrm{off}}=-4$.
 
 Subtracting $S_{\mathrm{diag}} = +4$ from total square $0$ sets $(E_{\mathrm{cross},1}, R_{\mathrm{pair},1}) = (-4, 0)$ and preserves $-4 + 0 = -4$.
 
@@ -1000,6 +1018,8 @@ Recording the total square $0$ as $E_{\mathrm{cross},1}$ and setting $R_{\mathrm
 How do we recover a baseline and an increment from measurements? Section 5.1 uses a two-beat inverse and a six-dimensional observation matrix to reduce the deficit rank to zero. Where should we record the separated baseline? Section 5.2 tracks both the net value and the total after each update of a closed system.
 
 ### 5.1 Construction I: Two-Beat Multiplier Inversion and a Minimal $6 \times 6$ Spatiotemporal Observation Matrix
+
+Kalman [2] characterized state observability through outputs over time, and Luenberger [3] studied state reconstruction in multivariable systems. We first recover the baseline and increment explicitly from two readings. In the six-dimensional example we then delete each observation row in turn and exhibit a state difference that becomes invisible.
 
 First, for $(c_0, \delta_1)^{\mathsf{T}} \in \mathbb{F}^d \oplus \mathbb{F}^d$ when the baseline $c_0$ is fixed and the two steps share the same single-step increment $\delta_1$, pairing $y_1 = c_0 + \delta_1$ with the second-step reading $y_2 = c_0 + 2\delta_1$ forms a $2 \times 2$ block matrix of determinant $+1$ with integer-entry inverse.
 
@@ -1076,6 +1096,8 @@ Take an initial net value of $100$ and an empty baseline account. The table chec
 
 Simply clearing $c,d$ reduces the total to $112$ at the first operation, a drift of $-11$. Crediting both terms to $s$ keeps the total at $123$, yet the final net value is then $123$ against a target of $112$. This is why one must also check where the baseline goes.
 
+Bennett [15] examined logical reversibility in terms of recovering an earlier state from a later one. Here the total is conserved, but the baseline account records only the sum of two transfers. Its balance of 11 alone cannot recover the original split into 7 and 4.
+
 <a id="het-vol00-thm04"></a>
 ### Theorem 0.4 (Two-Beat Inverse, Row-Deletion Minimality of Joint Observations, and Zero-Drift Baseline Isolation)
 
@@ -1095,7 +1117,7 @@ Under the respective hypotheses of Theorems 0.1 and 0.3: (i) on $(c_0, \{\Delta 
 
 (ii) on quadratic forms $Q_A(u) = u^{\mathsf{T}} A u$ ($A^{\mathsf{T}} = A$) over $\mathbb{F}^N$, off-diagonal projection removes $\sum_{i=1}^N A_{ii} u_i^2$ identically (specializing to $\sum_{i=1}^N u_i^2$ when $A_{ii} = 1$, as in Eqs. (2.1) and (4.2)).
 
-For independent zero-mean random variables $\{\xi_i\}$ with variance $\sigma_0^2$ over $\mathbb{R}$, off-diagonal projection gives $\mathbb{E}[Q_N^{\mathrm{off}}] = 0$ while preserving $\sigma_0^2$ (distinct from scalar expectation centering $Q_N - \mathbb{E}[Q_N]$); and (iii) on $\mathbb{F}^d$ ($d \ge 2$), $C_d$ removes $+d m_\ell^2$ from Eq. (2.3).
+For independent zero-mean random variables $\{\xi_i\}$ with variance $\sigma_0^2$ over $\mathbb{R}$, off-diagonal projection gives $\mathbb{E}[Q_N^{\mathrm{off}}] = 0$ while each input retains variance $\sigma_0^2$ (distinct from scalar expectation centering $Q_N - \mathbb{E}[Q_N]$); and (iii) on $\mathbb{F}^d$ ($d \ge 2$), $C_d$ removes $+d m_\ell^2$ from Eq. (2.3).
 
 3. **Source Idempotent Stripping and Zero-Drift Baseline Isolation in Closed Conservative Systems.** The linear maps $A,T$ on $\mathbb{F}^5$ defined in Section 5.2 are both idempotent, and $E_{\mathrm{tot}}\circ A=E_{\mathrm{tot}}\circ T=E_{\mathrm{tot}}$. For any $s_0,\Delta f,c_0,d_{\mathrm{diag}}\in\mathbb{F}$, isolation followed by delivery gives
 
@@ -1114,6 +1136,8 @@ Throughout, $E_{\mathrm{tot}}\equiv s_0+\Delta f+c_0+d_{\mathrm{diag}}$. The tar
 1. Block multiplication shows Eq. (5.4) times $H_{\lambda_1, \lambda_2}$ equals $I_{2d}$.
 
 In $H_{\mathrm{joint}}$, $\det H_{\mathrm{tb},2} = 2 - 1 = +1$, while swap-free row operations $R_2 \leftarrow R_2 - R_1$, $R_3 \leftarrow R_3 + \frac{1}{2}R_2$, $R_4 \leftarrow R_4 + \frac{2}{3}R_3$ reduce $H_{\mathrm{sp},4}$ to upper-triangular form with pivots $(1, -2, -\frac{3}{2}, -\frac{4}{3})$, giving $\det H_{\mathrm{sp},4} = -4$ and $\det H_{\mathrm{joint}} = -4 \neq 0$.
+
+Write $F_{\mathrm{sp},4}$ for the lower right four-by-four block of $F_{\mathrm{joint}}$ in (5.2). The reconstruction identity also gives $\det H_{\mathrm{sp},4}=\det B_{\mathrm{sp},4}/\det F_{\mathrm{sp},4}=-64/16=-4$.
 
 For each $i = 1, \dots, 6$, $H_{\mathrm{joint}} w^{(i)} = 4 e_i$ implies $w^{(i)} \in \ker H_{\mathrm{joint}}^{(-i)}$ while $B_{\mathrm{joint}} w^{(i)} \neq 0$; since $\operatorname{rank} H_{\mathrm{joint}}^{(-i)} = 5$ gives $\dim \ker H_{\mathrm{joint}}^{(-i)} = 1$, $\nu(H_{\mathrm{joint}}^{(-i)}, B_{\mathrm{joint}}) = 1$.
 
@@ -1148,9 +1172,9 @@ The table pairs each baseline with its complementary projection. In each row the
 
 | Domain Setting | Specialist Carrier Space | Zero-Step / Baseline Subspace $\mathcal{V}_{\Delta m=0}$ | Complementary Projector $\mathcal{Q}_{\Delta m\ge 1}$ | Consequence of Retaining the Baseline Term |
 | :---: | :--- | :--- | :--- | :--- |
-| **Application A (Number Theory)** | Formal Dirichlet series ring $\mathcal{D}(\mathbb{Q}) = \prod_{n \ge 1} \mathbb{Q} n^{-s}$ | Unit-monomial line $\mathbb{Q} \cdot 1^{-s}$ | Augmentation projection $F \mapsto F - ([1^{-s}]F) 1^{-s}$ | Retaining $1^{-s}$ contributes to every convolution power at $n = 1$ and prevents finite-window nilpotency |
-| **Applications B & C (QFT / Stochastics)** | Complex cutoff quadratic operators $\mathcal{V}_{\mathrm{QFT},\Lambda}$ or integrable variables $L^1(\Omega)$ | Vacuum identity line $\mathbb{C} \cdot 1_{\mathrm{op}}$ or scalar constants $\mathbb{R} \cdot 1$ | Vacuum centering $Y - \langle 0 \mid Y \mid 0 \rangle 1_{\mathrm{op}}$ (matching $: \phi_\Lambda^2 :$ on pure quadratic fields) or expectation centering $Z - \mathbb{E}[Z]$ | Unsubtracted squares retain vacuum expectation $C_\Lambda(0)$ or deterministic drift $\mathbb{E}[\xi^2]$ (distinct from full diagonal removal $2\sum_{i < j} \xi_i \xi_j$) |
-| **Multi-Shell Sums** | Shell baseline-increment space $\mathbb{F} \oplus \mathbb{F}^{\mathbb{N}_{\ge 1}}$ | Constant shell baseline $\mathbb{F} \oplus \{0\}$ | Baseline removal $(c_0, \{\Delta f_k\}) \mapsto (0, \{\Delta f_k\})$ | Summing $c_0 + \Delta f_k$ produces linear drift $N c_0$ and, for $H_A > H_B > 0, C_0 > 0$, depresses $(H_A + C_0)/(H_B + C_0)$ |
+| **Application A (Number Theory)** | Formal Dirichlet series ring $\mathcal{D}(\mathbb{Q}) = \prod_{n \ge 1} \mathbb{Q} n^{-s}$ | Unit-monomial line $\mathbb{Q} \cdot 1^{-s}$ | Augmentation projection $F \mapsto F - ([1^{-s}]F) 1^{-s}$ | For $F=\delta_1+v$ with $v(1)=0$, expand the logarithm in $v$. If the base has first coefficient $c\ne0$, its convolution power of order $k$ has first coefficient $c^k\ne0$ |
+| **Applications B & C (QFT / Stochastics)** | Cutoff operators $\mathcal{V}_{\mathrm{QFT},\Lambda}$ or $L^1(\Omega)$ | $\mathbb C\cdot 1_{\mathrm{op}}$ or $\mathbb R\cdot 1$ | Vacuum centering $Y-\langle 0\mid Y\mid 0\rangle 1_{\mathrm{op}}$ or expectation centering $Z-\mathbb E[Z]$ | Raw squares retain a vacuum expectation or deterministic drift. Centering can leave random diagonal fluctuations. |
+| **Sums over Successive Layers** | Baseline-increment space $\mathbb{F} \oplus \mathbb{F}^{\mathbb{N}_{\ge 1}}$ | Constant baseline $\mathbb{F} \oplus \{0\}$ | Baseline removal $(c_0, \{\Delta f_k\}) \mapsto (0, \{\Delta f_k\})$ | Summing $c_0 + \Delta f_k$ produces linear drift $N c_0$. For real $H_A>H_B>0$ and $C_0>0$, adding the common baseline gives $(H_A+C_0)/(H_B+C_0)<H_A/H_B$ |
 | **Application D (Deep Networks)** | Token representation space $\mathbb{F}^d$ ($d \ge 2$) | Common-offset line $\operatorname{span}\{\mathbf{1}_d\}$ | Input centering matrix $C_d = I_d - \frac{1}{d}\mathbf{1}_d \mathbf{1}_d^{\mathsf{T}}$ | Uncentered inputs $z + m_\ell \mathbf{1}_d$ shift same-offset dot products by $+d m_\ell^2$, and post-projection offsets $+d_k M^q_{L,i} M^k_{L,j}$ can alter heterogeneous row logits |
 
 ---
@@ -1177,6 +1201,8 @@ $$
 
 Both have minimum support $5$, so all convolution powers with $k\ge2$ vanish on $W_1=[1,25)$. At $n=25$ their coefficients differ, giving $0$ and $1$, respectively. The Euler product calls for $v_A$ in the logarithmic expansion.
 
+In the ring of arithmetic functions studied by Cashwell and Everett [11], the convolution identity allows factors of 1 to be inserted freely. At index 5, with factors drawn from 1 and 5, a path is determined by the position of the sole 5. Once the identity is removed, only the first power contributes at that index.
+
 A nonzero term $c\cdot 1^{-s}$ inside $v$ contributes $c^k 1^{-s}$ to every $v^{*k}$. The logarithmic expansion then loses its coefficientwise finite truncation at $n=1$.
 
 Removing $1^{-s}$ from the pre-sieved Euler product $\prod_{p \ge 5}(1 - p^{-s})^{-1}$ to form $v_A(s)$ and combining $\log(1^{-s} + v_A)$ with finite Mobius inversion yields the exact prime-counting identity of [Volume 1, Section 5.1, Theorem 1.2](01_Y-HEC_Vol1_Intermediate_State_Derivations_and_Nonlinear_PDEs.md#het-vol01-thm12).
@@ -1185,7 +1211,7 @@ Removing $1^{-s}$ from the pre-sieved Euler product $\prod_{p \ge 5}(1 - p^{-s})
 
 ### 6.2 Application B (Quantum and Statistical Field Theory): Cutoff Quadratic Composite Operators and Wick Normal Ordering $: \phi_\Lambda^2 :$
 
-On $(3 + 1)$-dimensional Minkowski spacetime, consider a free real scalar field $\phi_\Lambda(x)$ regularized by an ultraviolet momentum cutoff $\Lambda$, acting on a common invariant dense domain containing the vacuum state $|0\rangle$.
+On $(3 + 1)$-dimensional Minkowski spacetime, consider a free real scalar field $\phi_\Lambda(x)$ regularized by an ultraviolet momentum cutoff $\Lambda$, acting on a common invariant dense domain containing the normalized vacuum vector $|0\rangle$.
 
 Our target is a vacuum-centered local **quadratic composite field operator** with zero vacuum expectation. Squaring $\phi_\Lambda(x)$ at the same spacetime point $x$ contracts annihilation and creation modes at equal points -- matching the diagonal self-square of Example 2 -- and produces a positive vacuum expectation $C_\Lambda(0) := \langle 0 | \phi_\Lambda(x)^2 | 0 \rangle > 0$ that diverges as $\Lambda \to \infty$.
 
@@ -1195,7 +1221,7 @@ $$
 : \phi_\Lambda(x)^2 : \;:=\; \phi_\Lambda(x)^2 - C_\Lambda(0)\,1_{\mathrm{op}}, \qquad C_\Lambda(0) \;=\; \langle 0|\phi_\Lambda(x)^2|0\rangle,
 $$
 
-giving $\langle 0 | : \phi_\Lambda(x)^2 : | 0 \rangle = 0$ *(for degree-$3$ and higher Wick powers such as $: \phi_\Lambda^3 : = \phi_\Lambda^3 - 3 C_\Lambda(0)\phi_\Lambda$, normal ordering subtracts lower-order single-contraction operator terms rather than only a scalar expectation)*.
+giving $\langle 0 | : \phi_\Lambda(x)^2 : | 0 \rangle = 0$. For the cubic Wick power the subtraction is linear, $: \phi_\Lambda^3 : = \phi_\Lambda^3 - 3 C_\Lambda(0)\phi_\Lambda$.
 
 Passing to the continuum limit $\Lambda \to \infty$ requires a separate free-field analytic step beyond algebraic idempotency, since the pointwise norm $\lVert : \phi_\Lambda(x)^2 : |0\rangle \rVert^2 = 2 C_\Lambda(0)^2$ diverges as $\Lambda \to \infty$.
 
@@ -1232,7 +1258,7 @@ Now let $Z_\varepsilon>0$ solve the stochastic heat equation with diffusivity $1
 
 The full continuum limit of dynamical $\Phi^4_3$ also requires a second-order logarithmic mass counterterm.
 
-The following proposition summarizes the four complementary idempotent projections referenced in Theorem 0.2(2).
+The continuation of Theorem 0.2 below collects the four complementary idempotent projections in part (2).
 
 ### Theorem 0.2 (Continued: Four Specialist Realizations of the Complementary Idempotent Law $\mathcal{Q}_{\Delta m \ge 1} = I - \Pi_{\Delta m = 0}$)
 
@@ -1264,7 +1290,7 @@ For $(B_t)_{t \ge 0}$, expanding $(B_{t_k} + \Delta B_k)^2 - B_{t_k}^2 = 2 B_{t_
 
 ### 6.4 Application D (Deep Learning and Large Language Models): Pre-LayerNorm Input Centering and Attention Weights for Indistinguishable Inputs (Corollary 0.1)
 
-In causal Transformer self-attention, a query $q_i \in \mathbb{R}^{d_k}$ scores preceding keys $k_j \in \mathbb{R}^{d_k}$ ($1 \le j \le i$) by scaled dot products followed by softmax normalization.
+In causal Transformer self-attention, a query $q_i \in \mathbb{R}^{d_k}$ scores the current and all preceding keys $k_j \in \mathbb{R}^{d_k}$ ($1 \le j \le i$) by scaled dot products followed by softmax normalization.
 
 Two consequences follow directly from Sections 3 and 4.4.
 
@@ -1300,7 +1326,9 @@ $$
 \operatorname{Attn}_i \;=\; \frac{\exp\bigl(\langle q_i, k_i\rangle/\sqrt{d_k}\bigr)v_i \;+\; \sum_{1 \le j < i}\exp\bigl((\langle q_i, k_j\rangle + b_{i,j})/\sqrt{d_k}\bigr)v_j}{\exp\bigl(\langle q_i, k_i\rangle/\sqrt{d_k}\bigr) \;+\; \sum_{1 \le j < i}\exp\bigl((\langle q_i, k_j\rangle + b_{i,j})/\sqrt{d_k}\bigr)}. \tag{3.3}
 $$
 
-Fix two distinct preceding indices $1 \le j_0, j_1 < i$ with equal positional bias $b_{i,j_0} = b_{i,j_1} =: b_*$, where $x_{j_0} = (c, 0)^{\mathsf{T}}$ ($c \neq 0$) and $x_{j_1} = (0, c)^{\mathsf{T}}$ ($x_{j_1} - x_{j_0} = (-c, c)^{\mathsf{T}} \in \ker \Pi_{\mathrm{static}}$).
+For this single head let $k_j=K_{\mathrm{static}}(x_j)$ and take all value vectors $v_j$ in the same space $\mathbb R^{d_v}$. Write $Z_i>0$ for the denominator in (3.3). Dividing each exponential by $Z_i$ gives its weight $w_{i,j}$ for $1\le j\le i$.
+
+Fix two distinct preceding indices $1 \le j_0, j_1 < i$ with equal positional bias $b_{i,j_0} = b_{i,j_1} =: b_{\ast}$, where $x_{j_0} = (c, 0)^{\mathsf{T}}$ ($c \neq 0$) and $x_{j_1} = (0, c)^{\mathsf{T}}$ ($x_{j_1} - x_{j_0} = (-c, c)^{\mathsf{T}} \in \ker \Pi_{\mathrm{static}}$).
 
 1. **Equivalence-Kernel Inclusion and Deficit Rank in the Linear Case.** For every $\Phi_{\mathrm{emb}}$ and $W_K$, we have
 
@@ -1310,9 +1338,9 @@ $$
 
 if $\Phi_{\mathrm{emb}} \in \mathbb{R}^{d_{\mathrm{model}} \times d}$ is linear, then $\nu(K_{\mathrm{static}}, B_{\mathrm{zero}}) = d \ge 1$.
 
-2. **Equal Attention Weights on the Same Static Fiber.** Because $K_{\mathrm{static}}(x_{j_0}) = K_{\mathrm{static}}(x_{j_1})$ and $b_{i,j_0} = b_{i,j_1} = b_*$, every query $q_i \in \mathbb{R}^{d_k}$ yields $w_{i,j_0} = w_{i,j_1}$ and conditional share $\frac{w_{i,j_0}}{w_{i,j_0} + w_{i,j_1}} \equiv \frac{1}{2}$.
+2. **Equal Attention Weights on the Same Static Fiber.** Because $K_{\mathrm{static}}(x_{j_0}) = K_{\mathrm{static}}(x_{j_1})$ and $b_{i,j_0} = b_{i,j_1} = b_{\ast}$, every query $q_i \in \mathbb{R}^{d_k}$ yields $w_{i,j_0} = w_{i,j_1}$ and conditional share $\frac{w_{i,j_0}}{w_{i,j_0} + w_{i,j_1}} \equiv \frac{1}{2}$.
 
-3. **Conditions for Unequal Weights with a Fixed Key Map.** Holding the query $q_i$, $K_{\mathrm{static}}$ and the matched positional biases $b_{i,j_0} = b_{i,j_1} = b_*$ fixed, perturb $x_{j_1} \mapsto x_{j_1}' := x_{j_1} + \Delta x$ ($\Delta x \in \mathcal{X}_{\mathrm{dyn},d}$), and set $\Delta k := K_{\mathrm{static}}(x_{j_1}') - K_{\mathrm{static}}(x_{j_0})$ and $\beta := \langle q_i, \Delta k \rangle / \sqrt{d_k}$.
+3. **Conditions for Unequal Weights with a Fixed Key Map.** Holding the query $q_i$, $K_{\mathrm{static}}$ and the matched positional biases $b_{i,j_0} = b_{i,j_1} = b_{\ast}$ fixed, perturb $x_{j_1} \mapsto x_{j_1}' := x_{j_1} + \Delta x$ ($\Delta x \in \mathcal{X}_{\mathrm{dyn},d}$), and set $\Delta k := K_{\mathrm{static}}(x_{j_1}') - K_{\mathrm{static}}(x_{j_0})$ and $\beta := \langle q_i, \Delta k \rangle / \sqrt{d_k}$.
 
 - A **necessary condition** for $w_{i,j_1}' \neq w_{i,j_0}'$ is $\Delta x \notin \ker \Pi_{\mathrm{static}}$ (since $\Delta x \in \ker \Pi_{\mathrm{static}} \implies \Pi_{\mathrm{static}}(x_{j_1}') = \Pi_{\mathrm{static}}(x_{j_0}) \implies \Delta k = 0 \implies \beta = 0$).
 
@@ -1326,15 +1354,15 @@ $$
 
 1. Whenever $\Pi_{\mathrm{static}}(x) = \Pi_{\mathrm{static}}(x')$, single-valuedness gives $E_{\mathrm{corp}}(x) = E_{\mathrm{corp}}(x') \implies K_{\mathrm{static}}(x) = K_{\mathrm{static}}(x')$; combining with Eq. (3.2) yields Eq. (3.4), and for linear $\Phi_{\mathrm{emb}}$, $\ker \Pi_{\mathrm{static}} \subseteq \ker K_{\mathrm{static}}$ gives $B_{\mathrm{zero}}(\ker K_{\mathrm{static}}) = \mathbb{R}^d$.
 
-2. From $\Pi_{\mathrm{static}}(x_{j_0}) = c = \Pi_{\mathrm{static}}(x_{j_1})$, $k_{j_0} = k_{j_1}$; equal bias $b_*$ and common positive denominator $Z_i > 0$ yield $w_{i,j_0} = w_{i,j_1}$.
+2. From $\Pi_{\mathrm{static}}(x_{j_0}) = c = \Pi_{\mathrm{static}}(x_{j_1})$, $k_{j_0} = k_{j_1}$; equal bias $b_{\ast}$ and common positive denominator $Z_i > 0$ yield $w_{i,j_0} = w_{i,j_1}$.
 
 3. If $\Delta x \in \ker \Pi_{\mathrm{static}}$, linearity of $\Pi_{\mathrm{static}}$ gives $\Pi_{\mathrm{static}}(x_{j_1} + \Delta x) = \Pi_{\mathrm{static}}(x_{j_0})$, so Eq. (3.4) forces $\Delta k = 0 \implies \beta = 0 \implies w_{i,j_1}' = w_{i,j_0}'$.
 
-For general $\Delta k$ with $b_{i,j_0} = b_{i,j_1} = b_*$, dividing the positive weights cancels $Z_i' > 0$ and $\exp(b_* / \sqrt{d_k})$ to give $\frac{w_{i,j_1}'}{w_{i,j_0}'} = e^\beta$, and $e^\beta = 1 \iff \beta = 0$ over $\mathbb{R}$ proves the equivalence and Eq. (3.5). $\square$
+For general $\Delta k$ with $b_{i,j_0} = b_{i,j_1} = b_{\ast}$, dividing the positive weights cancels $Z_i' > 0$ and $\exp(b_{\ast} / \sqrt{d_k})$ to give $\frac{w_{i,j_1}'}{w_{i,j_0}'} = e^\beta$, and $e^\beta = 1 \iff \beta = 0$ over $\mathbb{R}$ proves the equivalence and Eq. (3.5). $\square$
 
 (*Note*: The ratio of the two attention weights is $1$ before the intervention and $e^\beta$ afterward. Whether the value vectors differ depends on the value map. Recovering $c_0$ requires an observation that does not factor through $\Pi_{\mathrm{static}}$, such as the two-beat measurement in Section 5.1 or a direct reading of $c_0$.)
 
-**Two-position calculation.** Set $d_k=4$, $q_i=(2,0,0,0)^{\mathsf T}$, $b_*=0$, and $k_{j_0}=k_{j_1}=(1,1,0,0)^{\mathsf T}$. Then $\beta=0$ gives conditional weights $(1/2,1/2)$.
+**Two-position calculation.** Set $d_k=4$, $q_i=(2,0,0,0)^{\mathsf T}$, $b_{\ast}=0$, and $k_{j_0}=k_{j_1}=(1,1,0,0)^{\mathsf T}$. Then $\beta=0$ gives conditional weights $(1/2,1/2)$.
 
 If an input change induces $\Delta k=(\ln9,0,0,0)^{\mathsf T}$, then $\beta=2\ln9/\sqrt4=\ln9$. The ratio of the weights becomes $9$, giving conditional weights $(1/10,9/10)$. The first position receives $10\%$ of their combined weight.
 
@@ -1355,8 +1383,42 @@ Begin with the [Joint Introduction to Volumes 00 and 01](#het-vol00-joint-intro)
 
 **When can computation stop?** Follow the support bound in [Theorem 0.1](#het-vol00-thm01) to Examples 01, Chapter 1, then Examples 02, Chapter 2. In the first case higher powers vanish exactly inside the window. In the second the endpoint moves with the observation scale, so its contribution has to be tracked through the limit.
 
-**What else must we measure?** Read [Theorem 0.2](#het-vol00-thm02) and [Core Volume 01, Proposition 1.1](01_Y-HEC_Vol1_Intermediate_State_Derivations_and_Nonlinear_PDEs.md#het-vol01-prop11), then Examples 03, Chapters 3 and 4. Write down two inputs with identical observations and compare their target values to identify a useful additional measurement.
+**What else must we measure?** Read [Theorem 0.2](#het-vol00-thm02) and [Core Volume 01, Proposition 1.1](01_Y-HEC_Vol1_Intermediate_State_Derivations_and_Nonlinear_PDEs.md#het-vol01-prop11), then Examples 03, Chapters 3 and 4. Find equal observations with different targets. A new measurement must separate them. Then check every pair that still agrees on the enlarged observation.
 
 **How do we preserve cancellation?** Follow the cross terms and rational squares in [Theorem 0.3](#het-vol00-thm03) to Examples 02, Chapters 3 and 4. The matrix product and the sum of squares let us check exactly what changes when we project after each step or take absolute values term by term.
+
+<a id="het-vol00-references"></a>
+
+## Section 8. References
+
+[1] C. E. Shannon (1948), "A mathematical theory of communication," *Bell System Technical Journal* 27(3, 4), 379--423, 623--656.
+
+[2] R. E. Kalman (1960), "On the general theory of control systems," *Proceedings of the First IFAC World Congress, Butterworths, London* 1, 481--492.
+
+[3] D. G. Luenberger (1966), "Observers for multivariable systems," *IEEE Transactions on Automatic Control* 11(2), 190--197.
+
+[4] W. M. Wonham (1985), *Linear Multivariable Control: A Geometric Approach*, 3rd ed., Springer, New York.
+
+[5] M. Darouach (2000), "Existence and design of functional observers for linear systems," *IEEE Transactions on Automatic Control* 45(5), 940--943.
+
+[6] A. N. Montanari, C. Duan, L. A. Aguirre, and A. E. Motter (2022), "Functional observability and target state estimation in large-scale networks," *Proceedings of the National Academy of Sciences* 119(1), article e2113750119.
+
+[7] Y. Zhang, T. Fernando, and M. Darouach (2025), "Functional Observability, Structural Functional Observability, and Optimal Sensor Placement," *IEEE Transactions on Automatic Control* 70(3), 1592--1607.
+
+[8] H. Mori (1965), "Transport, collective motion, and Brownian motion," *Progress of Theoretical Physics* 33(3), 423--455.
+
+[9] R. Zwanzig (1961), "Memory effects in irreversible thermodynamics," *Physical Review* 124(4), 983--992.
+
+[10] R. L. Graham, D. E. Knuth, and O. Patashnik (1994), *Concrete Mathematics: A Foundation for Computer Science*, 2nd ed., Addison-Wesley, Reading, MA.
+
+[11] E. D. Cashwell and C. J. Everett (1959), "The ring of number-theoretic functions," *Pacific Journal of Mathematics* 9(4), 975--985.
+
+[12] P. Billingsley (1995), *Probability and Measure*, 3rd ed., Wiley, New York.
+
+[13] G. H. Golub and C. F. Van Loan (2013), *Matrix Computations*, 4th ed., Johns Hopkins University Press, Baltimore.
+
+[14] N. J. Higham (2002), *Accuracy and Stability of Numerical Algorithms*, 2nd ed., SIAM, Philadelphia.
+
+[15] C. H. Bennett (1973), "Logical reversibility of computation," *IBM Journal of Research and Development* 17(6), 525--532.
 
 [Return to the Stage 1 directory](../README.md#stage1-entry)

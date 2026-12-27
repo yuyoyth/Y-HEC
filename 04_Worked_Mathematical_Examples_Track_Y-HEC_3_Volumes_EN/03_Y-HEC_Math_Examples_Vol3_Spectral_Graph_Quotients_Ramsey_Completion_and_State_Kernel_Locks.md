@@ -13,7 +13,7 @@
 
 Give two people an undirected graph. One may ask for the number of walks of any given length that return to their starting points. The other asks how many ways there are to choose four mutually adjacent vertices. Even with exact answers for every length, starting with zero, the first person may be unable to answer the second question.
 
-This volume presents worked mathematical examples of Yao's Horizon-Efficiency Calculus (Y-HEC). Across the four chapters, Rules I through IV carry the decisive steps in the calculations: isolating removable components, aligning comparison scales, constructing functions on quotients, and keeping exact cancellations intact before bounding or merging.
+This volume presents worked mathematical examples of Yao's Horizon-Efficiency Calculus (Y-HEC). Across the four chapters, Rules I through IV carry the decisive steps in the calculations: isolating removable components, aligning comparison scales, constructing functions on quotients, and keeping exact cancellations intact before bounding or merging. The first question counts closed walks over all starting vertices, with the start specified in each walk.
 
 Write $x$ for the object, $q(x)$ for its summary and $f(x)$ for the target value. To test a summary, start with two objects that agree in the recorded data but differ in some unrecorded feature. A single pair with $q(x_1)=q(x_2)$ and $f(x_1)\ne f(x_2)$ shows that $q(x)$ cannot determine $f(x)$ uniquely. To prove sufficiency, one must show that the target values agree for every pair with the same summary.
 
@@ -82,6 +82,8 @@ Induction shows that $(A^r)_{xy}$ counts length-$r$ walks, since the last edge o
 <a id="het-app03-ch1-pair"></a>
 ### 1.2 Drawing two graphs on the same grid
 
+Shrikhande's study of uniqueness for association schemes [1] gives an exception for the four-by-four grid. Using the same sixteen coordinates for the two graphs lets us fix a common root and compare the edges among its six neighbors.
+
 Use the vertex set $(\mathbb Z/4\mathbb Z)^2$ for both graphs. Abbreviate $(a,b)$ to $ab$, with arithmetic modulo $4$ in each digit. In the rook graph $G_R$, distinct cells in one row or column are adjacent. Regard rows and columns as the two parts of $K_{4,4}$. A cell then denotes an edge, and adjacency means sharing an endpoint. This realizes the line graph $G_R=L(K_{4,4})$.
 
 Each cell has three neighbors in its row and three in its column. Two cells in a row share just the two remaining cells in that row, and the column case is identical. If both coordinates differ, the two other corners of their rectangle are exactly the common neighbors. This gives $(16,6,2,2)$.
@@ -109,7 +111,9 @@ Zero is absent from $S$. The six directions are distinct and occur in opposite p
 For $d=12$ one has $01-12=33$ and $11-12=03$. For the four other candidates $10,30,03,33$ subtracting $12$ gives $02,22,31,21$, all outside $S$. Each of the $6\cdot2+3=15$ nonzero differences has two common neighbors, proving parameter equality. Every nonadjacent pair can be joined in two steps, so both graphs are connected.
 
 <a id="het-app03-ch1-spectrum"></a>
-### 1.3 Separating the constant component and computing all traces
+### 1.3 Separating the constant component and computing the adjacency spectrum and all closed-walk traces
+
+The trace formula of spectral graph theory [2] gives the number of closed walks of each length from the adjacency eigenvalues and their multiplicities. All these counts agree for our two graphs. To distinguish their four-clique counts, we will restrict the intermediate vertices to the open neighborhood of a root and count triangles there.
 
 **Corollary 3.1.** Both adjacency spectra are $\{6^{(1)},2^{(6)},(-2)^{(9)}\}$, with multiplicities in parentheses.
 
@@ -144,6 +148,8 @@ Divide $192$ at length three by three starting points and two orientations per t
 <a id="het-app03-ch1-cycle"></a>
 ### 1.4 What the cycle space remembers about parity
 
+The binary cycle space of a graph [3] admits a coding interpretation [4]. Use the vertex-edge incidence matrix as a parity-check matrix. The syndrome records the parity of the degree at each vertex. Two edge sets have the same syndrome exactly when their symmetric difference lies in the cycle space.
+
 **Proposition 3.2.** For a nonempty connected graph let $\partial$ be the vertex-edge incidence matrix, with a $1$ in the two endpoint rows of each edge column and zeros elsewhere. Over the field $\mathbb F_2$ one has
 
 $$
@@ -154,7 +160,7 @@ $$
 
 Identify $c$ with the edge set $\{e:c_e=1\}$. The kernel then consists of the edge sets in which each vertex is incident to an even number of edges.
 
-**Proof.** The coordinate $(\partial c)_x$ counts selected edges incident to $x$ modulo $2$, and vector addition corresponds to symmetric difference. All rows sum to zero, bounding the rank by $|V|-1$.
+**Proof.** The coordinate $(\partial c)_x$ counts selected edges incident to $x$ modulo $2$, and vector addition corresponds to symmetric difference. The sum of the row vectors is zero, bounding the rank by $|V|-1$.
 
 Start at any vertex and add one edge to a new vertex at each step. Connectivity ensures that this produces a spanning tree $T$ with $|V|-1$ edges. In the forest formed by any nonempty subset of tree edges, an endpoint of a longest path has degree $1$. Thus no such subset lies in the kernel, so the tree columns are independent. Together with the upper bound this proves $\operatorname{rank}\partial=|V|-1$, and (3.4) follows by rank-nullity.
 
@@ -186,7 +192,7 @@ $$
 
 **Proposition 3.3.** Starting from these three colors, apply (3.5) to the whole of each strongly regular graph with the same parameters. The color counts agree for every number of rounds. For each root $x$, first extract the induced graph $G[N(x)]$. A single round of the same formula there separates $G_R,G_S$ and recovers both four-clique counts.
 
-**Proof.** In the first round $m_{ij}$ is the $(x,y)$ entry of a product of relation matrices. By (3.1) it depends only on the original relation. Products involving $I$ follow from the identity property. The table includes all nonzero contributions involving $I$ in its second column.
+**Proof.** In the first round $m_{ij}$ is the $(x,y)$ entry of a product of relation matrices. By (3.1) it depends only on the original relation. Products involving $I$ follow from the identity property. For the two graphs on sixteen vertices the counts are given below. The second column lists all nonzero terms involving $I$.
 
 | Old color | Terms with $I$ | $AA$ | $AC$ | $CA$ | $CC$ |
 |---|---|---|---|---|---|
@@ -222,7 +228,7 @@ Here $K_4(G)$ counts four-cliques, while $K_4$ on its own denotes the complete g
 
 **Counterexample 3.1.** In (3.6) keep the root, the directed edges within the neighborhood and the divisor $24$ fixed, but extend the sum over intermediate vertices from $N(x)$ to the whole graph. The endpoints of each directed edge now have $\lambda=2$ common neighbors, yielding $16\cdot12\cdot2/24=16$ for both graphs. This counts the root itself, which should be excluded, and fails to check whether the other common neighbor is adjacent to the root.
 
-By Rule IV, use the diagonal projection $P_x$ onto neighborhood coordinates to separate the two contributions under equality. The last term counts precisely the two-step walks that leave the neighborhood and return. Summing out the intermediate vertex before restricting the endpoints admits this term as well.
+By Rule IV, use the diagonal projection $P_x$ onto neighborhood coordinates to write an exact identity for the two contributions. The last term counts precisely the two-step walks that leave the neighborhood and return. Summing out the intermediate vertex before restricting the endpoints admits this term as well.
 
 $$
 P_x A^2P_x=(P_xAP_x)^2+P_xA(I-P_x)AP_x.
@@ -284,7 +290,7 @@ The red edge count fixes the first term. The second measures the cost of unequal
 <a id="het-app03-ch2-scale"></a>
 ### 2.2 Linear and quadratic growth under vertex replication
 
-Following Rule II, we first specify the two channels and their common scale. Replace each vertex by $g=2^m$ copies. Color the edges within each group blue and retain the original colors between groups. Set the refinement scale to $h_m=1/g$. The new graph has $ng$ vertices, and each copy of an original vertex $v$ has red degree $g r_v$. Its deviation from half the new total degree, $(ng-1)/2$, is
+Following Rule II, we first specify the two channels and their common scale. For each nonnegative integer level, replace each vertex by $g=2^m$ copies. Color the edges within each group blue and retain the original colors between groups. Set the refinement scale to $h_m=1/g$. The new graph has $ng$ vertices, and each copy of an original vertex $v$ has red degree $g r_v$. Its deviation from half the new total degree, $(ng-1)/2$, is
 
 $$
 g r_v-\frac{ng-1}{2}=g d_v+\frac12,
@@ -304,7 +310,7 @@ $$
 
 In (3.10) the coefficients of $M_2$ and $M_1$ scale by the homogeneous factors $H_2(m)=4^m$ and $H_1(m)=2^m$, respectively. At the same scale their ratio is $\eta_{2/1}(m)=H_2(m)/H_1(m)=2^m$. Keeping the sign of the linear term reveals the cancellation between the linear and quadratic terms when $M_1<0$.
 
-For the five-cycle every $d_v=-1/2$, giving $(g-1)^2/8$. The second graph has the same $M_1$ and its $M_2$ increases by $2/5$. The per-vertex excess thus grows by $g^2/5$. Multiplying by $5g$ gives a difference of $g^3$. To check it directly, triples meeting just two groups contribute according to the blue edge count alone. Each triangle on three distinct groups has $g^3$ lifts, and the within-group triples agree.
+For the five-cycle every $d_v=-1/2$, giving $(g-1)^2/8$. The second graph has the same $M_1$ and its $M_2$ increases by $2/5$. The per-vertex excess thus grows by $g^2/5$. Multiplying by $5g$ gives a difference of $g^3$. To check it directly, triples meeting just two groups contribute according to the blue edge count alone. Each monochromatic triangle in the original graph has $g^3$ monochromatic lifts across three groups, and the within-group triples agree.
 
 | $g$ | $\eta_{2/1}$ | Excess per vertex for the cycle | Cycle $T_g$ | Other $T_g$ |
 |---|---|---|---|---|
@@ -317,6 +323,8 @@ For the five-cycle every $d_v=-1/2$, giving $(g-1)^2/8$. The second graph has th
 ### 2.3 Two thresholds from cycles on five and eight vertices
 
 Let $R(s,t)$ be the least $n$ such that every red-blue edge coloring of $K_n$ contains a red $K_s$ or a blue $K_t$. The property persists in every larger complete graph by restriction to a subset of that size. To prove $R(s,t)>m$, it suffices to exhibit an edge coloring of $K_m$ with neither a red $K_s$ nor a blue $K_t$.
+
+The classical Ramsey recursion [6] looks for smaller cliques in the two color neighborhoods of a vertex. We combine that step with a count of mixed-color angles to obtain upper bounds, then test their sharpness with explicit colorings on five and eight vertices.
 
 **Theorem 3.1.** $R(3,3)=6$ and $R(3,4)=9$.
 
@@ -344,6 +352,8 @@ If there were a blue four-clique, list its vertices in cyclic order. Each of the
 
 <a id="het-app03-ch2-paley"></a>
 ### 2.4 A residue table modulo seventeen and a self-complementary graph
+
+Greenwood and Gleason [5] determined the threshold for a four-clique in either color. We lay out the construction on seventeen vertices in a residue table so that both the color exchange and the adjacencies used to rule out a four-clique can be checked entry by entry.
 
 **Theorem 3.2.** $R(4,4)=18$.
 
@@ -401,6 +411,8 @@ Any red four-clique in $G_R$ together with all $k-4$ new vertices forms a red $k
 
 Let two channels start at $u,v$. A first observation gives only their sum. At the next step the channels are multiplied by known factors $\lambda_1,\lambda_2$. The observations $y_0,y_1$ are exact. We seek both original values. We work first over the rationals, and the calculation also holds over the complex numbers.
 
+Kalman's observability criterion [7] lets us test uniqueness of the initial state by stacking the outputs at two times. Here we can also eliminate a channel explicitly. To predict the next reading at the second channel's rate, we must apply that rate to the entire initial sum.
+
 $$
 \begin{pmatrix}y_0\\y_1\end{pmatrix}
 =H_{\lambda_1,\lambda_2}\begin{pmatrix}u\\v\end{pmatrix},
@@ -444,6 +456,8 @@ Divide the first row by $5$ and the second by $1/2$ to obtain the same values. A
 ### 3.2 Divisibility for integer recovery from a rational inverse
 
 Let $H$ be an invertible rational matrix of order $r$ and $B$ a rational target matrix of size $s\times r$. We seek an integer matrix $F\in\mathbb Z^{s\times r}$ such that for every rational input $x$ the observation $y=Hx$ yields $Bx=Fy$. Then $F$ maps every integer observation vector to an integer target vector without rounding.
+
+This is a row-by-row instance of the lattice membership problem in integer linear algebra [8]. After clearing a common denominator, we ask whether each target row is an integer combination of the observation rows. Invertibility over the rationals alone leaves that question undecided.
 
 **Proposition 3.6.** Take a positive common denominator $d$ for both matrices and put $A=dH,\ D=dB$. The following conditions are equivalent.
 
@@ -517,6 +531,8 @@ For $i>j$ the binomial theorem reduces the sum to $(1-1)^{i-j}=0$, while for $i=
 
 For just the total, use the target row $B=(1,1,1,1,1)$. Column sums of $L_5$ give $F=BL_5=(1,-2,4,-3,1)$, so $Bx=2-2+12-24+14=2$. Can one omit one of the five original measurements if this is the only target?
 
+Zhang, Fernando, and Darouach [9] quantify the information added by a target row through a rank difference. For each observation row we delete, we take the corresponding column of the inverse. Varying the input along that column tests whether the four remaining readings determine the sum.
+
 Let $H_{-i}$ omit row $i$ and take $w_i=L_5e_i$. Then $H_5 w_i=e_i$, changing only the omitted observation. Read the vectors below as columns.
 
 | Deleted row | $w_i$ | $H_{-i}w_i$ | $Bw_i$ | $B(x+w_i)$ |
@@ -564,6 +580,8 @@ Substituting the first row into $a=(y_1-z_2 y_0)/(z_1-z_2)$ yields $(-3\mathrm i
 <a id="het-app03-ch3-scale"></a>
 ### 3.5 Error amplification while separation is possible
 
+Moitra [10] studied how node separation affects the condition number of Vandermonde matrices. For the two frequencies below, perturbing only the second sample gives the error in each amplitude as an explicit function of the chord length between the sampling nodes.
+
 Continue with $(3,1)$. Perturb only the second sample by $\epsilon\ne0$. The reconstruction errors are $\pm\epsilon/(z_1-z_2)$. Write $h=\Delta t$ and combine the phases using $z_1-z_2=e^{2\mathrm ih}(e^{\mathrm ih}-e^{-\mathrm ih})$. For $0<h<\pi$ this gives
 
 $$
@@ -595,6 +613,8 @@ In Rule II the ratio of homogeneous scales is $4^m/2^m=2^m$. Including the corre
 <a id="het-app03-ch4-factor"></a>
 ### 4.1 Defining answers on attainable keys
 
+Myhill [11] used continuations to distinguish prefixes of input strings. In a multistage decision, a continuation also tests whether an action is feasible. Including those answers in the target lets us check the sufficiency of a summary on the keys that actually occur.
+
 A decision prefix can be recorded in many ways, and data blocks can use different local units. Rule III asks whether later calculations can distinguish inputs recorded under a common key. Let $\Omega$ be the allowed inputs, $q:\Omega\to\mathcal K$ the summary key and $f:\Omega\to\mathcal Y$ the target. For any such map $p$ write
 
 $$
@@ -618,6 +638,8 @@ For finite $\Omega$, choose for each attainable key $k$ a representative $j(k)$ 
 ### 4.2 Example 4A. How a unit of budget changes the last row
 
 The budget is $W=4$. At stage one choose one of four branches $A,B,C,D$ and receive the listed reward $p$. The remaining budget $w$ equals $4$ minus cost. In the state key $(1,p,w)$, the leading $1$ denotes stage one. At stage two choose one affordable action from a common menu, including the option of spending nothing. Unused budget has no terminal value.
+
+Under Nerode's criterion [12], one distinguishing continuation rules out merging two prefixes. Two paths here have earned the same reward and differ by one unit of remaining budget. Which choices at the second stage does that unit change?
 
 | Stage one | Cost | $p$ | $w$ | State key |
 |---|---|---|---|---|
@@ -678,6 +700,8 @@ $$
 
 All exponents are nonpositive and a maximizing item has weight exactly $1$, so $1\le Z_r\le |I_r|$. The block mean is $N_r/Z_r$. Changing the reference to $c$ multiplies both stored sums by $e^{m_r-c}$, since $s_i-c=(s_i-m_r)+(m_r-c)$.
 
+Directional derivatives in convex analysis [13] give another view of this mean. Vary the score vector in the direction of the data vector. The initial rate of change of the log of the sum of exponentials is the weighted mean. When computing this derivative by blocks, the difference between the peaks sets their relative scale.
+
 **Proposition 3.7.** Let $I=I_a\sqcup I_b$ be a disjoint union of nonempty blocks. Put $m_*=\max(m_a,m_b)$, $\alpha=e^{m_a-m_*}$ and $\beta=e^{m_b-m_*}$. The two local summaries determine the merged summary and mean by
 
 $$
@@ -711,6 +735,8 @@ Since both blocks are nonempty, the four rows of $H$ have disjoint nonempty supp
 
 <a id="het-app03-ch4-drift"></a>
 ### 4.4 Sign, magnitude and zeros of the error from omitting rescaling
+
+In numerical stability analysis [14] it matters whether an error comes from rounding or from the expression being evaluated. The rational arithmetic below isolates the effect of omitting the rescaling step. We can determine the sign of the error and exactly when it vanishes.
 
 **Counterexample 3.4B.** Specify the data by $w_i=e^{s_i}$, taking scores $\log w_i$, so that all hand calculations use integers and rationals. First compute the global numerator and denominator directly.
 
@@ -762,7 +788,7 @@ Since the denominator and $Z_a,Z_b$ are strictly positive, the error vanishes ex
 
 Finally divide all weights of block $b$ by $4$, obtaining $2,1,1$. Its locally normalized weights remain $1,1/2,1/2$, so the two summaries without maxima are unchanged. Yet the new global mean is $(6+16)/(3+4)=22/7$. This input pair proves that without the relative peak information no later processing of the two local sum pairs can recover the general global mean.
 
-For a final merge of two blocks only the relative peak is needed. To admit future items, the current common reference must be comparable to a new score. Shifting both blocks together preserves the current mean but changes their weight relative to the same incoming item. Keeping $m_*$ makes (3.18) reusable without revisiting earlier data.
+Given the two pairs of local sums, the difference between the maxima suffices to compute the final mean. To admit future items, the current common reference must be comparable to a new score. Shifting both blocks together preserves the current mean but changes their weight relative to the same incoming item. Keeping $m_*$ makes (3.18) reusable without revisiting earlier data.
 
 <a id="het-app03-summary"></a>
 ## Closing summary. Working back from the answer to the data needed
@@ -776,4 +802,36 @@ For a final merge of two blocks only the relative peak is needed. To admit futur
 | Two-stage budget | Rule III. Check feasible actions on every key | First arrival gives $9$ without budget, optimum $10$ |
 | Block means | Rules I, III and IV. Add after changing to a common reference | Drift without rescaling is $-72/133$ |
 
-The two people in the introduction can exchange a small new table. For each root, report the sum of common-neighbor counts over directed edges inside its neighborhood. Add the entries and divide by $24$ to get the four-clique count. The total alone answers the original question. To identify vertices lying in a four-clique, keep the separate root entries. How far the table can be compressed depends on the next question.
+The two people in the introduction can exchange a small new table. For each root, work in the graph induced by its open neighborhood. Sum the common-neighbor counts in that graph over its directed edges. Add the entries and divide by $24$ to get the four-clique count. The total alone answers the original question. To identify vertices lying in a four-clique, keep the separate root entries. How far the table can be compressed depends on the next question.
+
+<a id="het-app03-references"></a>
+
+## References
+
+[1] S. S. Shrikhande (1959), "The uniqueness of the L2 association scheme," *Annals of Mathematical Statistics* 30(3), 781--798.
+
+[2] A. E. Brouwer and W. H. Haemers (2012), *Spectra of Graphs*, Springer, New York.
+
+[3] B. Bollobas (1998), *Modern Graph Theory*, Graduate Texts in Mathematics 184, Springer, New York.
+
+[4] F. J. MacWilliams and N. J. A. Sloane (1977), *The Theory of Error-Correcting Codes*, North-Holland, Amsterdam.
+
+[5] R. E. Greenwood and A. M. Gleason (1955), "Combinatorial relations and chromatic graphs," *Canadian Journal of Mathematics* 7, 1--7.
+
+[6] R. L. Graham, B. L. Rothschild, and J. H. Spencer (1990), *Ramsey Theory*, 2nd ed., Wiley, New York.
+
+[7] R. E. Kalman (1960), "On the general theory of control systems," *Proceedings of the First IFAC World Congress, Butterworths, London* 1, 481--492.
+
+[8] A. Schrijver (1986), *Theory of Linear and Integer Programming*, Wiley, Chichester.
+
+[9] Y. Zhang, T. Fernando, and M. Darouach (2025), "Functional Observability, Structural Functional Observability, and Optimal Sensor Placement," *IEEE Transactions on Automatic Control* 70(3), 1592--1607.
+
+[10] A. Moitra (2015), "Super-resolution, extremal functions and the condition number of Vandermonde matrices," *Proceedings of the 47th Annual ACM Symposium on Theory of Computing (STOC 2015)*, pp. 821--830.
+
+[11] J. Myhill (1957), "Finite automata and the representation of events," *Fundamental Concepts in the Theory of Systems, WADC Technical Report 57-624, Wright Air Development Center*, pp. 112--137.
+
+[12] A. Nerode (1958), "Linear automaton transformations," *Proceedings of the American Mathematical Society* 9(4), 541--544.
+
+[13] R. T. Rockafellar (1970), *Convex Analysis*, Princeton University Press, Princeton.
+
+[14] N. J. Higham (2002), *Accuracy and Stability of Numerical Algorithms*, 2nd ed., SIAM, Philadelphia.

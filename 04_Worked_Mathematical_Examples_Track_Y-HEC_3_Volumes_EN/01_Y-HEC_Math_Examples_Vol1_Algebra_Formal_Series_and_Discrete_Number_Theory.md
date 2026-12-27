@@ -13,7 +13,7 @@
 
 Can we cross out fifth and higher powers when finding the first five coefficients of a reciprocal series? Can we discard the high bits of a starting integer when predicting its first five parities? Both reductions preserve the immediate answer. The problems diverge when we ask for a full formal inverse in the first case and a positive integer realizing an infinite parity sequence in the second.
 
-These worked mathematical examples put Y-HEC Rules I through IV to work in the steps that determine the answer: deriving closed formulas in finite windows, quantifying how the expressions behave as a window grows, and testing by counterexample what changes when a single hypothesis is dropped.
+The opening examples use a rational formal series with nonzero constant term and the parity recurrence of Chapter 4, respectively. These worked mathematical examples put Y-HEC Rules I through IV to work in the steps that determine the answer: deriving closed formulas in finite windows, quantifying how the expressions behave as a window grows, and testing by counterexample what changes when a single hypothesis is dropped.
 
 | Rule | Operation | Example in this volume |
 |---|---|---|
@@ -39,9 +39,11 @@ An empty product is $1$ and an empty sum is $0$. Vectors in tables run in increa
 ## Chapter 1. Exact inversion by finite nilpotence in formal series, implicit equations and the Dirichlet ring (Rules I and III)
 
 <a id="het-app01-1a"></a>
-### 1A. How many successive powers does a coefficient window require?
+### 1A. What is the highest power needed in the reciprocal expansion?
 
 Consider formal power series over the rationals. The coefficient of degree $n$ in a product is $\sum_{i=0}^n a_i b_{n-i}$. Thus the first $m+1$ coefficients of each factor determine the first $m+1$ coefficients of the product. Changing higher-degree coefficients in either factor leaves these sums unchanged. Hence truncation is compatible with the ring operations.
+
+A formal power series with an invertible constant term has an inverse whose coefficients can be found successively [1]. For a prescribed degree we can also determine in advance where to stop the geometric expansion.
 
 Write $W_m=\{0,\ldots,m\}$ and let $\pi_{W_m}$ project onto $R_m=\mathbb Q[x]/(x^{m+1})$, with $m\ge0$. Its kernel is $(x^{m+1})$. Each residue class has a unique representative of degree at most $m$, including the zero polynomial. Indeed a nonzero difference of degree at most $m$ cannot contain the factor $x^{m+1}$.
 
@@ -72,6 +74,8 @@ If $u$ has least nonzero degree $d$ and coefficient $a$, the initial term of $u^
 
 Consider $E(x)=\sum_{k\ge0}k!\,x^k$. At any nonzero complex value of $x$, the ratio of consecutive absolute terms is $(k+1)\lvert x\rvert$, eventually greater than $2$. The terms cannot tend to zero, so the radius of convergence is $0$. Each coefficient of (1.2) nevertheless involves only finitely many summands, all rational.
 
+Coefficient convolution for generating functions [2] gives us two ways to check the same numbers. We first build the inverse from a table of truncated powers. Multiplying the resulting polynomial by the original series one degree further reveals where truncation first affects the answer.
+
 On $W_4$ take $u=E-1=x+2x^2+6x^3+24x^4$. Starting at the first row, multiply by $u$ and discard degrees above four at every step. For instance, the degree-four coefficient of the square is $1\cdot6+2\cdot2+6\cdot1=16$ and the degree-four coefficient of the cube is $1\cdot2+4\cdot1=6$.
 
 | Polynomial | $1$ | $x$ | $x^2$ | $x^3$ | $x^4$ |
@@ -96,6 +100,8 @@ The alternating sum gives $G=1-x-x^2-3x^3-13x^4$. As an independent check, compu
 In the untruncated product $E(x)G(x)$, the coefficient of $x^5$ is $-13-6-6-24+120=71$. To extend the inverse by one place we must therefore add $-71x^5$. This calculation specifies precisely where the zero-error assertion applies.
 
 #### An implicit algebraic function on the same window
+
+Writing the implicit relation as a polynomial equation lets us compare candidate solutions by congruence in a quotient ring [3]. We fix the constant term at zero. Each substitution raises by at least one the lowest degree at which two candidates can differ.
 
 **Proposition 1.2. Coefficients determined in succession.** On $xR_m$ set $T(w)=x(1+w)^2$, $w_0=0$ and $w_{r+1}=T(w_r)$. Then $w_m$ is the unique fixed point.
 
@@ -135,6 +141,8 @@ $$
 
 Exchanging $d$ and $n/d$ proves commutativity. Both associations of a triple product sum over the same finite set $ijk=n$, proving associativity. Every factor is at most $n$, so a product on $[1,N]$ uses values from the same window. Extending by zero outside the window leaves every retained value unchanged.
 
+In the ring of arithmetic functions studied by Cashwell and Everett [4], multiplying indices plays the role of adding degrees in a power series. To drive the support beyond the window by repeated multiplication, we first separate the term at index one. It can recur indefinitely without changing the index.
+
 **Proposition 1.3. Finite Dirichlet inversion.** Let $N\ge1$ be an integer, $L=\lfloor\log_2 N\rfloor$ and $V=\mathbf1-\delta_1$. The zeroth convolution power is $\delta_1$. On $[1,N]$ we have
 
 $$
@@ -167,6 +175,8 @@ Take $N=6$, so $L=2$. At $4$ the square counts only $(2,2)$. At $6$ it counts $(
 
 Choose a sieve length $m\ge1$ independently of the convolution cutoff $L$. Let $p_i$ be prime number $i$ in increasing order, $P_j=\prod_{i=1}^j p_i$ and $P_0=1$. Let $S_j(X)$ count integers from $1$ through a nonnegative integer $X$ that are coprime to $P_j$. Let $\pi(X)$ count primes at most $X$.
 
+Mobius inversion [16] recovers a function from its divisor sums. In the convolution formulation for arithmetic functions [5], the same identity gives the indicator of coprimality. We can then count survivors by expanding over divisors or by taking differences one sieving prime at a time.
+
 **Proposition 1.4. Exact count of surviving composites.** Let $C_m(X)$ count composite integers in $[1,X]$ coprime to $P_m$. For integers $1\le X<p_{m+1}^2$ we have
 
 $$
@@ -191,7 +201,7 @@ $$
 
 The operators commute because $\lfloor\lfloor X/p\rfloor/q\rfloor=\lfloor X/(pq)\rfloor$. Both sides count the positive integers satisfying $pqt\le X$, with variable $t$. Expanding the product recovers (1.6), with the sign determined by the number of negative terms chosen.
 
-In written form there are $2^m$ signed divisor terms versus $m$ shared difference factors, a compression ratio of $2^m/m$. Including the initial value changes the ratio to $2^m/(m+1)$. Even for a fixed endpoint, the same function $S_j$ may be evaluated at several different arguments $Y$. A value can be reused directly only for the same pair $(j,Y)$.
+In written form there are $2^m$ signed divisor terms versus $m$ shared difference factors, a compression ratio of $2^m/m$. Including the initial value changes the ratio to $2^m/(m+1)$. Even for a fixed endpoint, the same function $S_j$ may be evaluated at several different arguments $Y$. A lookup keyed by $(j,Y)$ reuses the stored result whenever that pair recurs.
 
 Take $m=3$. The third column counts the remaining integers, including $1$, after each sieving step. The expansion of all eight terms in the last column provides an independent direct check.
 
@@ -204,6 +214,8 @@ Take $m=3$. The third column counts the remaining integers, including $1$, after
 At $X=24$ the divisors $5$ and $6$ both give quotient $4$. The two terms have opposite signs and cancel. The eight terminal arguments take seven distinct values. At $X=48$ all eight quotients are distinct. Thus for the same symbolic compression ratio, the number of evaluations that can be shared depends on the endpoint.
 
 #### Counterexample 1.1. Moving past the first square
+
+A sieve specifies the prime factors to exclude [6]. Moving the endpoint from 48 to 49 with the sieve fixed separates two deductions from the count. The unit was present all along, while the first surviving composite has just entered the window.
 
 Take $P_3=30$. The largest integer endpoint satisfying $X<49$ is $48$, where the formula gives $3+13-1=15$ primes. The table tracks each new integer as the endpoint moves to the right.
 
@@ -350,6 +362,8 @@ Take an integer $N\ge1$. Let $v$ be the indicator of a subset of $\{1,\ldots,2N-
 
 Each first entry $k$ determines the second entry $2N-k$ uniquely. The number of ordered pairs is therefore $C=\sum_{k=1}^{2N-1}v_kv_{2N-k}$. Extending the vector by zero gives precisely this value of its additive convolution at $2N$.
 
+We can also compute this representation count from additive number theory [7] by counting failures. Each member whose reflection is absent reduces the count by one. The two prime sets below have different sizes but lose the same number of representations.
+
 **Proposition 2.3. Dipole energy difference.** For every real vector we have
 
 $$
@@ -421,7 +435,7 @@ The four mismatched pairs occupy two positions each, so $\Vert v-Pv\Vert_2^2=8$.
 
 Here $C=10-8/2=6$, giving three unordered representations. Both calculations have the same deduction, yet the positions of the mismatches differ. At $2N=22$ the interval still has eight primes, but $3+19,5+17,11+11$ give five ordered pairs, one more than in the first window.
 
-**Counterexample 2.1. Omitting the antisymmetric term.** By (2.9) the reflected inner product equals the squared norm exactly when $Pv=v$. Neither prime indicator satisfies this condition. Omitting the difference term raises the ordered pair counts from $4,6$ to $8,10$, respectively, an overcount of $4$ pairs in each window.
+**Counterexample 2.1. Omitting the antisymmetric term.** By (2.9) the reflected inner product equals the squared norm exactly when $Pv=v$. Neither of the prime indicators tabulated for sums 20 and 30 satisfies this condition. Omitting the difference term raises the ordered pair counts from $4,6$ to $8,10$, respectively, an overcount of $4$ pairs in each window.
 
 We can also test directly whether the squared norm determines the convolution count. In the same window $2N=20$, the indicators of $\{3,17\}$ and $\{3,13\}$ both have squared norm $2$. Reflection fixes the first set and sends the second to $\{17,7\}$, disjoint from the original set. The reflected inner products are $2$ and $0$, respectively, so the squared norm alone cannot determine the convolution count $C$.
 
@@ -432,6 +446,8 @@ Twelve extra copies of a prime in a discriminant can arise entirely from a coord
 
 <a id="het-app01-3a"></a>
 ### 3A. Scale and discriminant valuation in a Weierstrass equation
+
+Silverman [8] gives the transformation law for the discriminant under a change of Weierstrass coordinates. Writing out the substitution and its inverse separately shows which direction can lower the discriminant valuation of an integral model.
 
 Over the rationals consider
 
@@ -507,7 +523,7 @@ Since $A,B$ in (3.5) scale with weights four and six, (3.6) proves the discrimin
 
 #### A curve of conductor eleven
 
-Take $E_0$ given by $y^2+y=x^3-x^2$. The conductor and identification follow the LMFDB entry 11.a3 for elliptic curves over the rationals. The computation uses only the coefficients. Set $X=4x,\ Y=8y$ and multiply the original equation by $64$. The resulting integral model $E_2$ has equation $Y^2+8Y=X^3-4X^2$.
+Take $E_0$ given by $y^2+y=x^3-x^2$. The conductor and identification follow the LMFDB entry 11.a3 for elliptic curves over the rationals [9]. The computation uses only the coefficients. Set $X=4x,\ Y=8y$ and multiply the original equation by $64$. The resulting integral model $E_2$ has equation $Y^2+8Y=X^3-4X^2$.
 
 | Quantity | $E_0$ | $E_2$ | Factor or change |
 |---|---|---|---|
@@ -532,6 +548,8 @@ In the affine equation of $E_0$, the partial derivative with respect to $y$ redu
 ### 3B. Repeated factors in a Wronskian and binary multiplicities in power differences
 
 Let $K$ be a field of characteristic zero. For a nonzero polynomial $f\in K[t]$ let $\operatorname{rad}(f)$ be the product of its distinct monic irreducible factors. For a nonzero constant, set $\operatorname{rad}(f)=1$. Greatest common divisors are monic. We first determine how many copies of an irreducible factor survive differentiation.
+
+The polynomial degree bound of Stothers [10] relates degree to the number of distinct roots. To track repeated roots we write one determinant in three forms. The common factor of the third polynomial and its derivative divides the whole difference even when it divides neither original product.
 
 If $f=P^eg$, with $e\ge1$ and $P\nmid g$, then
 
@@ -585,9 +603,11 @@ R-1-\deg c=\deg U+\bigl(\deg a+\deg b-1-\deg W\bigr).
 \tag{3.12}
 $$
 
-The first term counts the degree left after removing the prescribed repeated factors. The second measures extra cancellation of leading terms. These nonnegative integers account for the entire slack with no additional $\varepsilon$. Bounding the two original products separately at the outset would conceal the common factor $D_c$.
+The first term counts the degree left after removing the prescribed repeated factors. The second measures extra cancellation of leading terms. These nonnegative integers account for the entire slack with no additional $\varepsilon$. The second expression in (3.10) shows that $D_c$ divides the difference of the two original products.
 
 #### A quartic example attaining equality
+
+In Mason's function field formulation [11], the distinct factors determine the degree bound. Both quartics below attain it. For the quadratic, the gap of two degrees can be traced to the cancellation of two products of degree seven whose difference has degree five.
 
 In $\mathbb Q[t]$ take $a=(t^2-1)^2$, $b=4t^2$ and $c=(t^2+1)^2$. The difference of the two squares is $4t^2$. The polynomials $t^2+1$ and $t^2-1$ differ by a nonzero constant and neither vanishes at zero. This verifies pairwise coprimality.
 
@@ -663,7 +683,7 @@ $$
 | 3 | 6561 | $2^5\cdot5\cdot41$ | 5 | 1230 | $19683-19680=3$ |
 | 4 | 43046721 | $2^6\cdot5\cdot17\cdot41\cdot193$ | 6 | 4035630 | $129140163-129140160=3$ |
 
-The last power difference follows by multiplying the preceding one by $6562=2\cdot17\cdot193$. Testing primality of $193$ requires only the divisors $2,3,5,7,11,13$. The odd part is squarefree in these rows, giving equality. Formula (3.15) requires no assumption that this pattern continues.
+The last power difference follows by multiplying the preceding one by $6562=2\cdot17\cdot193$. Testing $193$ for primality requires only trial division by $2,3,5,7,11,13$. The odd part is squarefree in these rows, giving equality. Formula (3.15) requires no assumption that this pattern continues.
 
 Since $c_k/R_k>2^{k+1}/3$, there is no uniform constant $C$ for which this family satisfies $c_k\le C R_k$. This rules out the direct transfer with exponent one and a fixed factor. Replacing the right side by $C_\varepsilon R_k^{1+\varepsilon}$ would require controlling the additional factor $R_k^\varepsilon$ as well. The lower bound on the ratio does not decide that comparison.
 
@@ -674,6 +694,8 @@ In Chapter 1 a compatible sequence of coefficients automatically defined a forma
 
 <a id="het-app01-4a"></a>
 ### 4A. One division by two per parity symbol
+
+Terras [12] studied stopping times through the parity branches of an iteration. Here we fix the number of observations and record the parity of the initial value first. Each new bit must distinguish the two lifts of a single residue class.
 
 Fix odd integers $a,b$. For each integer $n$ define $T$ by combining the odd affine operation with its first division by two. Write $n_{i+1}=T(n_i)$, and let $\epsilon_i\in\{0,1\}$ be the parity of $n_i$, with even values coded by zero. Thus
 
@@ -734,6 +756,8 @@ For $a=b=1$ an odd input has next value $(n+1)/2$. Suppressing $b\epsilon_i$ bef
 
 #### All words of length three
 
+In the iteration studied by Everett [13], the odd branch combines the addition of one with the ensuing division by two. The table below changes the offset to minus one and records all three branch choices in chronological order.
+
 From now on take $a=3,b=-1$. For $k=3$ each row first follows (4.1) for three steps. The final column checks the answer using $3^{s_3}n_0-C_3$. Read the words from left to right in time.
 
 | $n_0$ | $(n_1,n_2,n_3)$ | $w_3$ | $s_3$ | $C_3$ | $8n_3$ |
@@ -757,6 +781,8 @@ The bijection $\Phi_k$ concerns words. A single application of $T$ generally cos
 ### 4B. A five-dimensional arithmetic observation and its integer inverse
 
 For a fixed parity word, we use the five-row integer observation matrix $H_{\mathrm{nt},5}$ to test whether integer coefficients suffice to recover the scaled state at each step.
+
+Unimodularity in integer linear systems [15] has a direct use here. The observation matrix is unit lower triangular with integer entries, so forward substitution uses only integer coefficients. The recovery rule therefore works on the entire integer lattice.
 
 We can check (4.2) one step at a time before modular reduction. Over four steps from $5$ the word is $1101$ and the successive multipliers are $3,3,1,3$. Put $x_i=2^i n_i$ for $0\le i\le4$. Record the first value $y_0=x_0$ and then the successive differences $y_{i+1}=x_{i+1}-3^{\epsilon_i}x_i$. By (4.1) each such difference must equal $-2^i\epsilon_i$.
 
@@ -799,6 +825,8 @@ The last-row weights $9,3,3,1$ are products of the multipliers following each of
 
 <a id="het-app01-4c"></a>
 ### 4C. Three positive cycles with the same local bijection property
+
+Lagarias [14] surveys this family of integer iterations and its generalizations. Reversing the sign of the offset on the odd branch preserves the bijection between finite parity words and residue classes. Deciding whether a positive orbit closes also requires the accumulated offset in the equation for its starting value.
 
 Continue with $a=3,b=-1$, so $T$ maps positive integers to positive integers. For positive odd $n$ we have $3n-1\ge2$, and a positive even integer remains positive after halving. We can look for closed orbits directly. Equation (4.2) gives the return condition
 
@@ -848,7 +876,7 @@ One application can now comprise several iterations of $T$. For example $3\cdot9
 
 Adding the entries in the last column recovers the full period. Proposition 4.1 counts one symbol per division by two. Its word lengths therefore refer to the second column.
 
-**Counterexample 4.1. Changing the sign of the offset.** With $a=3$, changing the offset on the odd branch from $+1$ to $-1$ preserves the finite bijections and their compatibility in Proposition 4.1. Yet the table exhibits a positive fixed point and two disjoint nontrivial positive cycles. These local properties alone cannot imply that every positive orbit reaches a common cycle, much less a common point.
+**Counterexample 4.1. Changing the sign of the offset.** With $a=3$, changing the offset on the odd branch from $+1$ to $-1$ preserves bijectivity at every finite level and compatibility across levels in Proposition 4.1. Yet the table exhibits a positive fixed point and two disjoint nontrivial positive cycles. These local properties alone cannot imply that every positive orbit reaches a common cycle, much less a common point.
 
 <a id="het-app01-4d"></a>
 ### 4D. Each level contains positive integers. Where is the intersection?
@@ -894,11 +922,47 @@ Two questions are now separate. Finding a start for a prescribed infinite word c
 | Example | Quantity retained | Exact result | Condition for extending it |
 |---|---|---|---|
 | 1A | Constant and lowest positive degree | Fourth-order reciprocal ends in $-13x^4$ | Product error must lie in the current kernel |
-| 1B | Least available factor | $S_3(48)=13$ | Direct prime inference requires an endpoint below $49$ |
+| 1B | Least available factor | $S_3(48)=13$ | For endpoints below $49$, every survivor greater than one is prime |
 | 2A | Commutator terms and endpoints | Five terms sum to $787/8$ | Check odd orders when grouping differences |
-| 2B | Reflection difference | Deduct $4$ in each window | Count mismatches and the midpoint |
+| 2B | Reflection difference | Deduct $4$ in each of the two tabulated windows | Count mismatches and the midpoint |
 | 3A | Coordinate scale | Valuation increases by $12$ | Return to a minimal model before interpretation |
 | 3B | Multiplicities and power differences | Degree slack splits. Integer margin is at least $3$ | Distinguish differentiation from binary divisibility |
-| 4 | Branch word and offsets | Finite bijections coexist with disjoint cycles | Test representation and time convergence separately |
+| 4 | Branch word and offsets | Finite bijections coexist with disjoint cycles on the positive integers | Test representation and time convergence separately |
 
-Return to the two reductions at the start. Five coefficients determine the first five coefficients of a formal reciprocal. Five binary digits likewise determine five parity observations. The first family of windows assembles into a formal series and the second into a two-adic integer. Specifying the set in which the answer must lie tells us where the finite computations already suffice.
+Return to the two reductions at the start. The first five coefficients of an invertible series, starting with its constant term, determine the first five of its reciprocal. The five least significant bits of the initial integer determine its first five parities. The first family of windows assembles into a formal series and the second into a two-adic integer. Specifying the set in which the answer must lie tells us where the finite computations already suffice.
+
+<a id="het-app01-references"></a>
+
+## References
+
+[1] R. P. Stanley (2012), *Enumerative Combinatorics, Vol. 1*, 2nd ed., Cambridge University Press.
+
+[2] R. L. Graham, D. E. Knuth, and O. Patashnik (1994), *Concrete Mathematics: A Foundation for Computer Science*, 2nd ed., Addison-Wesley, Reading, MA.
+
+[3] D. Cox, J. Little, and D. O'Shea (2015), *Ideals, Varieties, and Algorithms*, 4th ed., Springer, Cham.
+
+[4] E. D. Cashwell and C. J. Everett (1959), "The ring of number-theoretic functions," *Pacific Journal of Mathematics* 9(4), 975--985.
+
+[5] T. M. Apostol (1976), *Introduction to Analytic Number Theory*, Undergraduate Texts in Mathematics, Springer, New York.
+
+[6] H. Halberstam and H.-E. Richert (1974), *Sieve Methods*, London Mathematical Society Monographs 4, Academic Press, London.
+
+[7] G. H. Hardy and E. M. Wright (2008), *An Introduction to the Theory of Numbers*, 6th ed., Oxford University Press, Oxford.
+
+[8] J. H. Silverman (2009), *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics 106, Springer, New York.
+
+[9] The LMFDB Collaboration (2026), *The L-Functions and Modular Forms Database*, Elliptic Curve 11.a3 over Q, database record.
+
+[10] W. W. Stothers (1981), "Polynomial identities and Hauptmoduln," *The Quarterly Journal of Mathematics* 32(3), 349--370.
+
+[11] R. C. Mason (1984), *Diophantine Equations over Function Fields*, London Mathematical Society Lecture Note Series 96, Cambridge University Press, Cambridge.
+
+[12] R. Terras (1976), "A stopping time problem on the positive integers," *Acta Arithmetica* 30(3), 241--252.
+
+[13] C. J. Everett (1977), "Iteration of the number-theoretic function f(2n) = n, f(2n+1) = 3n+2," *Advances in Mathematics* 25(1), 42--45.
+
+[14] J. C. Lagarias (1985), "The 3x + 1 problem and its generalizations," *American Mathematical Monthly* 92(1), 3--23.
+
+[15] A. Schrijver (1986), *Theory of Linear and Integer Programming*, Wiley, Chichester.
+
+[16] A. F. Mobius (1832), "Ueber eine besondere Art von Umkehrung der Reihen," *Journal fuer die reine und angewandte Mathematik* 9, 105--123.

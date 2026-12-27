@@ -13,7 +13,7 @@
 
 When the acceleration averages to zero, may we discard it before testing the stability of an inverted pendulum? Suppose the velocity rises linearly from $-3$ to $3$ and falls at the same rate to $-3$. Its mean is also zero, yet its mean square is $3$. Which average enters the equation for the angle depends on what multiplies the acceleration in the next step.
 
-These worked mathematical examples use Rules I through IV of Yao's Horizon-Efficiency Calculus (Y-HEC). Each chapter specifies a finite input and a target, derives the corresponding finite identities, asymptotic remainders, and positivity criteria, and then omits one piece of information to test whether the remaining data still determine the answer uniquely.
+These worked mathematical examples use Rules I through IV of Yao's Horizon-Efficiency Calculus (Y-HEC). Across the volume we specify inputs and targets, derive finite identities, estimate asymptotic remainders and test positive definiteness by completing squares over the rationals. Counterexamples test whether the remaining data determine the result after one item is omitted.
 
 | Rule | First decision | Calculation in this volume |
 |---|---|---|
@@ -29,6 +29,8 @@ For a target $f$, the data $x$ can be replaced by the observation $q(x)$ exactly
 
 <a id="het-app02-stolz"></a>
 ### 1.1 The Stolz limit from a finite telescoping identity
+
+Hardy's theory of summability [1] distinguishes convergence of a sequence from convergence of its weighted means. On a finite interval we can multiply each difference quotient by its weight, cancel the interior terms and inspect what remains at the two endpoints.
 
 **Proposition 1.1.** Let $a_k$ be real or complex. Let the real numbers $b_k$ increase strictly to positive infinity. Write $\Delta a_k=a_k-a_{k-1}$, define $\Delta b_k$ in the same way, and set $r_k=\Delta a_k/\Delta b_k$. For $N>m\ge0$ and any constant $\ell$ we have
 
@@ -172,6 +174,8 @@ The second line uses $1/2<1/(1+t^2)<1$ in the interior and $1/(2N+1)-2/(2N+2)+1/
 <a id="het-app02-em"></a>
 ### 1.4 The periodic kernel in the finite Euler--Maclaurin identity
 
+From Maclaurin's summation formula [16] to modern treatments of finite sums [2], endpoint derivatives play a central role in correcting an integral approximation. At any chosen stopping order, integrating the product of a periodic kernel and a higher derivative gives the signed remainder.
+
 **Example 1B.** To compare a grid sum with an integral, construct the error kernel on a single cell. Set $B_0(t)=1$ and require $B_j'=jB_{j-1}$ and $\int_0^1B_j(t)\,dt=0$ for $j\ge1$. Successive integration determines each polynomial up to a constant, and the zero mean fixes that constant uniquely.
 
 $$
@@ -224,6 +228,8 @@ Hence $-I_2=-6\int_0^1B_2(t)(t^2+(t+1)^2)\,dt=-12/180$. At $p=2$, $f^{(4)}$ is c
 <a id="het-app02-pole"></a>
 ### 1.5 Removing a simple pole and separating a symmetric pair
 
+A classical continuation of the Riemann zeta function isolates its simple pole at one [3]. We carry out the subtraction on each unit interval. The difference between the value at the left endpoint and the integral over that cell admits a termwise bound on a larger half-plane.
+
 **Example 1C.** For $\Re s>1$ start with $\zeta(s)=\sum_{n\ge1}n^{-s}$. Use $x^{-s}=\exp(-s\log x)$ for $x>0$ and define the cell difference $\mathcal L_n h=h(n)-\int_n^{n+1}h(x)\,dx$. For $s\ne1$, summing the integrals of the first $N$ cells separately gives
 
 $$
@@ -241,7 +247,7 @@ $$
 |\mathcal L_n(x^{-s})|\le \frac R2 n^{-1-\delta}.
 $$
 
-Differentiating with respect to $s$ under the finite integral bounds the modulus of the derivative by $(1+R\log(n+1))n^{-1-\delta}/2$. Since $\log(n+1)=O(n^{\delta/2})$, both bounds are summable. The series and its termwise derivative converge uniformly on compact subsets of the right half-plane. Integrate the derivative series term by term along line segments in any small closed disk there. Passing to the limit shows that the original sum is holomorphic.
+Differentiating with respect to $s$ under the finite integral bounds the modulus of the derivative by $(1+R\log(n+1))n^{-1-\delta}/2$. Since $\log(n+1)=O(n^{\delta/2})$, both bounds are summable. The cell differences and their derivatives form uniformly convergent series on compact subsets of the right half-plane. Integrating the derivative series along segments in a small closed disk there shows that the sum of the cell differences is holomorphic.
 
 $$
 Z(s)=\sum_{n\ge1}\mathcal L_n(x^{-s}),\qquad
@@ -318,6 +324,8 @@ $$
 
 For $\Re s\ge\delta>0$ and $|s|\le R$ the first term tends uniformly to zero. The difference in parentheses is bounded by $R n^{-1-\delta}$, so the series converges locally uniformly. This calculation uses only an additive condition.
 
+Orthogonality of Dirichlet characters [4] lets us resolve periodic data into character components. In real coordinates orthogonality still permits recovery of the coefficients. To test multiplicativity of a real linear combination, we also compare its values at two coprime indices and at their product.
+
 **Counterexample 1.1.** Take the real linear combination $c=(\chi+\bar\chi)/2$. It has the same period as $\chi$, is normalized at $1$, has zero mean and vanishes on multiples of $5$. Now $c_2=c_3=0$, yet $c_6=c_1=1$. In an Euler product with constant term $1$ in each local factor, the term at $6^{-s}$ could only come from multiplying the terms at $2^{-s}$ and $3^{-s}$, so its coefficient would be $0$.
 
 This discrepancy also rules out equality of the functions in a common half-plane of absolute convergence. Let $d_n$ be the first nonzero coefficient of the difference series. Multiply by $n^s$ and let real $s\to+\infty$. The later terms tend to zero under a summable bound from a fixed point of absolute convergence, so the limit is $d_n\ne0$. The orthogonal transform preserves all input data, but zero mean does not imply multiplicativity.
@@ -370,7 +378,9 @@ $$
 $$
 
 <a id="het-app02-rays"></a>
-### 2.2 Keeping the terminal scale
+### 2.2 The terminal scale as minimal information for distinguishing limits
+
+In estimating mean values of arithmetic functions, one often keeps the cutoff variable to track the remainder [5]. In our telescoping sum the cutoff moves as a second parameter tends to zero. The limit of the endpoint term tells us how much of the sum stays outside the window.
 
 **Proposition 2.2.** For any positive sequence $\kappa_M$ tending to zero put $z_M=\kappa_M2^M$. Then $\mathcal D_M(\kappa_M)$ converges exactly when $z_M$ converges in the extended interval $[0,\infty]$. If the latter limit is $c$, the former is $h(c)=c/(1+c)$ with $h(\infty)=1$.
 
@@ -444,7 +454,9 @@ On $0<\kappa\le b$ we always have $\sup F_M=1$. The condition $F_M\le\epsilon$ w
 <a id="het-app02-splitspace"></a>
 ### 3.1 Which product disappears under projection?
 
-Equation (4.11) of Theorem 1.3 in Core Volume 01 computes one slow output along two paths. Here one of them will yield the mean square of the pivot velocity. We first establish the block identity, derive its coefficients from the mechanical equation, and finally check the approximation against the exact one-period solution for continuous time with pulsed acceleration.
+Equation (4.11) of Theorem 1.3 in Core Volume 01 compares two slow outputs, with and without an intermediate projection. Their difference here involves the mean square of the normalized pivot velocity. We first establish the block identity, derive its coefficients from the mechanical equation, and finally check the approximation against the exact one-period solution for continuous time with pulsed acceleration.
+
+Zwanzig [6] studied how the past motion of eliminated variables affects later observations. The two-beat model below expresses this effect as a product of two blocks. The first to act creates a fast component and the second carries it back into the slow output.
 
 Let $X=\mathcal S_{\mathrm{slow}}\oplus K_{\mathrm{fast}}$ with two dimensions in each summand. For $(y,w)\in X$ put $q(y,w)=y$, $\Pi_{\ker}(y,w)=w$, $j(y)=(y,0)$ and $\iota(w)=(0,w)$. Then
 
@@ -477,6 +489,8 @@ This is the Rule III test for this problem. Knowing $qQ=0$ says that the fast co
 
 <a id="het-app02-mechanics"></a>
 ### 3.2 From pivot acceleration to a squared velocity
+
+Kapitza [7] studied how rapid vibration of the pivot can stabilize an inverted pendulum. The pivot returns to its starting point each period, so its mean velocity vanishes. Multiplying by the fast part of the angular velocity before averaging allows the mean square velocity to contribute a restoring impulse.
 
 Consider a massless rigid rod of length $L>0$ carrying a point mass. The pivot has upward coordinate $Y(t)$, and gravity has magnitude $g>0$. Measure the angle from the upward vertical so the mass has position $(L\sin\phi,Y+L\cos\phi)$. Neglect friction. Assume periodic pivot motion with continuous, piecewise continuously differentiable velocity.
 
@@ -513,7 +527,7 @@ Here $\Omega^2$ denotes the signed net restoring coefficient. The pivot contribu
 <a id="het-app02-pulse"></a>
 ### 3.3 Two endpoint samples of a symmetric pulse
 
-Let $T=2\tau$ with $\tau>0$. Over the first interval of duration $\tau$ the acceleration is $+a_{\mathrm{vib}}$. Over the next interval of equal duration it is $-a_{\mathrm{vib}}$. Put $b=a_{\mathrm{vib}}\tau/L$. In local time $\theta$ running from $0$ to $1$ on each interval, the unique velocity that makes the pivot position periodic is given by
+Let $T=2\tau$ with $\tau>0$. Over the first interval of duration $\tau$ the acceleration is $+a_{\mathrm{vib}}$. Over the next interval of equal duration it is $-a_{\mathrm{vib}}$. Put $b=a_{\mathrm{vib}}\tau/L$. In local time $\theta$ running from $0$ to $1$ on each interval, the unique normalized velocity that makes the pivot position periodic is given by
 
 $$
 v_+(\theta)=b(\theta-1/2),\qquad
@@ -603,6 +617,8 @@ $$
 
 Explicitly, $p_{\mathrm{out}}=p+c\psi$ and $\phi_{\mathrm{out}}=\psi+\tau p_{\mathrm{out}}$. The slow period matrix is reversible, with inverse obtained by negating both $\tau$ and $c$. Fast samples live only inside the period, and the four-dimensional matrices themselves need not be invertible.
 
+Symmetric splitting composes structure-preserving maps into a time step [9]. Here the two drifts and the intervening kick are area-preserving shears. Even when an intermediate projection changes the kick coefficient, the slow map still preserves area. Its trace will distinguish the stability regimes.
+
 <a id="het-app02-stability"></a>
 ### 3.5 Stability interval and the effect of one projection
 
@@ -614,7 +630,7 @@ $$
 \tag{3.10}
 $$
 
-**Proof.** The characteristic equation is $\lambda^2-(\operatorname{tr}M)\lambda+1=0$. For absolute trace below $2$, the roots are conjugates with product $1$, hence both have modulus $1$. They are distinct, so a complex eigenbasis gives bounded powers. For absolute trace above $2$ the roots are real reciprocals of unequal modulus, giving growth along the eigenvector of modulus greater than $1$.
+**Proof.** The characteristic equation is $\lambda^2-(\operatorname{tr}M)\lambda+1=0$. For absolute trace below $2$, the roots are conjugates with product $1$, hence both have modulus $1$. They are distinct, so a complex eigenbasis gives bounded powers. For absolute trace above $2$ the roots are real reciprocals of unequal modulus, giving growth along an eigenvector whose eigenvalue has modulus greater than $1$.
 
 At the lower endpoint $c=0$, $M=D(T)$ and $M^n=D(nT)$. At the upper endpoint $c=-4/T$, the diagonal entries of $M$ are $-1$, the upper right entry vanishes and the lower left entry is nonzero. Here $M=-I+N$, $N\ne0$ and $N^2=0$, so $M^n=(-1)^n(I-nN)$. At either endpoint some initial states grow linearly in $n$.
 
@@ -640,6 +656,8 @@ The traces are $15/8$ and $33/16$. Both maps preserve area, yet their stability 
 <a id="het-app02-continuous"></a>
 ### 3.6 An independent continuous-time check and the sinusoidal threshold
 
+Averaging theory for oscillations [8] incorporates the cumulative effect of fast motion into an effective coefficient for the slow variables. To see which orders it captures at high frequency, we multiply the two exact continuous propagators before expanding the trace over a full period.
+
 **Exact pulse solution.** In the original variables $(\phi,\phi')$ the coefficient matrix on a constant acceleration interval is $B_d=\left(\begin{smallmatrix}0&1\\d&0\end{smallmatrix}\right)$ with $d_\pm=G\pm a_{\mathrm{vib}}/L$. Since $B_d^2=dI$, the even and odd terms of its exponential separate. Define
 
 $$
@@ -648,7 +666,7 @@ S(x)=\sum_{k\ge0}\frac{x^k}{(2k+1)!},\qquad
 x_\pm=d_\pm\tau^2=G\tau^2\pm b\tau.
 $$
 
-Successive absolute term ratios tend to zero, so both series converge for every finite $x$. Write $C_\pm=C(x_\pm)$ and $S_\pm=S(x_\pm)$. The individual flows and the trace over one period are
+At zero both series equal one. Otherwise successive absolute term ratios tend to zero, so both series converge for every finite $x$. Write $C_\pm=C(x_\pm)$ and $S_\pm=S(x_\pm)$. The individual flows and the trace over one period are
 
 $$
 \begin{aligned}
@@ -729,6 +747,8 @@ $$
 
 A nonzero real polynomial is bounded away from zero in absolute value on some subinterval, so the integral is strictly positive. To see how easily rounding can obscure this positivity we examine the remainder after each square is completed.
 
+Hilbert's work on Legendre polynomials [10] suggests an interpretation of the pivots. Orthogonalize each monomial on the unit interval against all lower degrees. The squared norm of the resulting monic polynomial is the corresponding pivot. We compute these numbers by rational elimination.
+
 **Proposition 4.1.** Over the rationals the following unit lower triangular factorization requires no square roots.
 
 $$
@@ -780,7 +800,7 @@ B_2=\begin{pmatrix}
 =\begin{pmatrix}1/180&1/120\\1/120&9/700\end{pmatrix}.
 $$
 
-At the third step $d=1/180$ and the ratio is $(1/120)/(1/180)=3/2$. The final entry is therefore $9/700-(3/2)^2/180=9/700-1/80=1/2800$. Restoring the four recorded columns to their original positions gives (4.1). We can also read off each rational square directly.
+At the third step $d=1/180$ and the ratio is $(1/120)/(1/180)=3/2$. The final entry is therefore $9/700-(3/2)^2/180=9/700-1/80=1/2800$. Restoring the four recorded columns to their original positions gives (4.1). We can also read off the squares of the linear forms and their positive rational weights.
 
 $$
 \begin{aligned}
@@ -793,6 +813,8 @@ x^{\mathsf T}H_4x
 $$
 
 If all four squares vanish, working backward from the last forces $x=0$. A unit lower triangular matrix has determinant $1$, so the four leading principal minors are the prefix products of the pivots.
+
+In the moment approach to Pade approximation [11], entries on an antidiagonal come from the same moment. Our four-by-four matrix has this Hankel structure. After three eliminations, the last pivot measures how much of the squared norm of the cubic monomial remains after the best fit by lower degrees.
 
 | Order | Pivot | Linear form removed | Leading minor |
 |---|---|---|---|
@@ -813,6 +835,8 @@ The quotient along the first coordinate is $1$. In an orthonormal eigenbasis the
 
 <a id="het-app02-bounds"></a>
 ### 4.2 The cost of bounding before completing squares
+
+A condition number measures the potential amplification of perturbations in the data [12]. The two rational directions above already give a lower bound on the spectral condition number. We now ask whether entrywise bounds taken before square completion still determine the sign of the quadratic form.
 
 For a real symmetric matrix $H$, choose a coordinate $x_i$ of maximal absolute value in an eigenvector. Divide $(\lambda-H_{ii})x_i=\sum_{j\ne i}H_{ij}x_j$ by $|x_i|$ and use the triangle inequality. This gives $|\lambda-H_{ii}|\le\sum_{j\ne i}|H_{ij}|$ and hence the union of Gershgorin disks.
 
@@ -841,6 +865,8 @@ If $\nabla\cdot a=0$ and either $a\cdot n=0$ or $u=0$ at the boundary, both term
 
 In the discrete setting take a real skew-symmetric matrix $A$. The scalar $u^{\mathsf T}Au$ equals its transpose $u^{\mathsf T}A^{\mathsf T}u=-u^{\mathsf T}Au$ and therefore vanishes. The conclusion holds even if $A$ depends on $u$, provided it remains skew-symmetric at every fixed state.
 
+In a conservative discretization the same flux enters adjacent cells with opposite signs [14]. To see what this means for energy, we list the work rates cell by cell and compare summing them directly with taking absolute values first.
+
 For example, on $M$ cells with $u_0=u_{M+1}=0$, take $A_{i,i+1}=u_i+u_{i+1}$ and $A_{i+1,i}=-A_{i,i+1}$, with other entries zero. Set $g_i=u_i u_{i+1}(u_i+u_{i+1})$. Row multiplication gives
 
 $$
@@ -863,7 +889,9 @@ Including the final edge $(u_5-u_4)^2=4$ gives viscous dissipation $9+16+25+4+4=
 **Counterexample 4.1.** For the same state, boundary conditions and coefficients, take absolute values of the flux differences before summing. The bound on the magnitude of the net transport work rises to $6+6+60+48=120$ and the lower bound for net dissipation falls to $58-120=-62$. At input $\lambda u_*$, $\lambda>0$, the actual dissipation is $58\lambda^2$. The bound $58\lambda^2-120\lambda^3$ is negative for $\lambda>29/60$.
 
 <a id="het-app02-laplace"></a>
-### 4.4 Telescoping pivots of the discrete negative Laplacian in every dimension
+### 4.4 Telescoping pivots for one-dimensional discrete negative Laplacian matrices of any size
+
+Symmetric elimination reduces the test for positive definiteness to the signs of successive pivots [13]. In this tridiagonal family the numerator of each pivot is the denominator of the next. The product therefore gives a closed expression for every leading principal minor.
 
 **Proposition 4.2.** For $M\ge1$ let $L_M$ have diagonal $2$, neighboring diagonals $-1$ and all other entries zero. Under homogeneous Dirichlet boundary conditions we have
 
@@ -965,6 +993,8 @@ Choose $x_5=1$ and work backward with $x_i=2i x_{i+1}/(i+1)$. The first four squ
 <a id="het-app02-forcing"></a>
 ### 4.6 The diagonal contribution of independent random forcing
 
+Independence determines the expectation of products at distinct sites [15], while the sum of squares at individual sites can fluctuate from trial to trial. Keeping that sum for the current trial lets us compare removing the actual diagonal contribution with subtracting its expectation.
+
 **Proposition 4.3.** Let $\xi_1,\ldots,\xi_N$ be independent real random variables of mean zero and common variance $\sigma_0^2<\infty$. Write $S_N=\sum_i\xi_i$. The diagonal term isolated by Rule I may vary between realizations. Its expectation is determined by the common variance.
 
 $$
@@ -1005,8 +1035,44 @@ The table gives $\mathbb E S_3^2=(18+6)/8=3$, $\mathbb E C_3=(12-12)/8=0$ and $\
 | Finite summation | Integrate the periodic kernel | Quartic remainder $-1/15$ | Dropping the remainder after the first correction gives an overestimate |
 | Periodic coefficients | Test products after separation | $c_6-c_2c_3=1$ | The mean misses a coprime product |
 | Coupled limit | Keep $\kappa 2^M$ | $c/(1+c)$ | Distinct rays merge |
-| Angular stability | Return the fast velocity difference | Trace falls from $33/16$ to $15/8$ | The restoring term disappears |
+| Angular stability | Return the fast velocity difference | The discrete period trace falls from $33/16$ to $15/8$ | The restoring term disappears |
 | Matrix positivity | Complete successive squares | Last pivot $1/2800$ | First disk crosses zero |
-| Dissipation and variance | Combine terms before subtraction | $58$ and $N\sigma_0^2$ | Absolute values or correlation change the result |
+| Dissipation and variance | Combine terms before subtraction | $58$ and $N\sigma_0^2$ | Taking absolute values weakens the dissipation bound. Correlation changes the variance. |
 
-Return to the pivot in the introduction. Its mean velocity vanishes, so its displacement over a period is zero. Multiply the normalized velocity by the fast part of angular velocity, average over the period and multiply by $-T$ to obtain the restoring impulse in slow momentum. The two calculations answer different questions. To choose the order of projection, square completion and truncation, first write down what the next step will multiply, add or compare.
+Return to the pivot in the introduction. Its mean velocity vanishes, so its displacement over a period is zero. In the discrete averaged model, hold the representative angle fixed. Average the product of normalized pivot velocity and fast angular velocity, then multiply by $-T$ for the restoring impulse. Before choosing the order of projection, square completion and truncation, identify what the next step will multiply, add or compare.
+
+<a id="het-app02-references"></a>
+
+## References
+
+[1] G. H. Hardy (1949), *Divergent Series*, Clarendon Press, Oxford.
+
+[2] R. L. Graham, D. E. Knuth, and O. Patashnik (1994), *Concrete Mathematics: A Foundation for Computer Science*, 2nd ed., Addison-Wesley, Reading, MA.
+
+[3] T. M. Apostol (1976), *Introduction to Analytic Number Theory*, Undergraduate Texts in Mathematics, Springer, New York.
+
+[4] H. L. Montgomery and R. C. Vaughan (2007), *Multiplicative Number Theory I: Classical Theory*, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, Cambridge.
+
+[5] G. Tenenbaum (2015), *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., Graduate Studies in Mathematics 163, American Mathematical Society, Providence, RI.
+
+[6] R. Zwanzig (1961), "Memory effects in irreversible thermodynamics," *Physical Review* 124(4), 983--992.
+
+[7] P. L. Kapitza (1951), "Dynamic stability of a pendulum when its point of suspension vibrates," *Zhurnal Eksperimental'noi i Teoreticheskoi Fiziki* 21(5), 588--597.
+
+[8] N. N. Bogoliubov and Y. A. Mitropolsky (1961), *Asymptotic Methods in the Theory of Non-Linear Oscillations*, Gordon and Breach, New York.
+
+[9] E. Hairer, C. Lubich, and G. Wanner (2006), *Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations*, 2nd ed., Springer, Berlin.
+
+[10] D. Hilbert (1894), "Ein Beitrag zur Theorie des Legendre'schen Polynoms," *Acta Mathematica* 18, 155--159.
+
+[11] G. A. Baker and P. Graves-Morris (1996), *Pade Approximants*, 2nd ed., Cambridge University Press, Cambridge.
+
+[12] N. J. Higham (2002), *Accuracy and Stability of Numerical Algorithms*, 2nd ed., SIAM, Philadelphia.
+
+[13] G. H. Golub and C. F. Van Loan (2013), *Matrix Computations*, 4th ed., Johns Hopkins University Press, Baltimore.
+
+[14] R. J. LeVeque (2002), *Finite Volume Methods for Hyperbolic Problems*, Cambridge University Press.
+
+[15] P. Billingsley (1995), *Probability and Measure*, 3rd ed., Wiley, New York.
+
+[16] C. Maclaurin (1742), *A Treatise of Fluxions*, 2 vols., Edinburgh.
